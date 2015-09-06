@@ -1,0 +1,1 @@
+![Platform Interactions](https://drive.google.com/open?id=0B4s57Xr31uWiRk5WQUoyZ0cybGs)
