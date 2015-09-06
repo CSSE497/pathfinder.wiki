@@ -1,1 +1,1 @@
-![Platform Interactions](https://drive.google.com/file/d/0B4s57Xr31uWiRk5WQUoyZ0cybGs/view?usp=sharing)
+![Platform Interactions](https://github.com/CSSE497/pathfinder/blob/master/images/Platform%20Interactions.png)
