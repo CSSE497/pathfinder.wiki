@@ -1,1 +1,1 @@
-![Platform Interactions](https://drive.google.com/open?id=0B4s57Xr31uWiRk5WQUoyZ0cybGs)
+![Platform Interactions](https://drive.google.com/file/d/0B4s57Xr31uWiRk5WQUoyZ0cybGs/view?usp=sharing)
