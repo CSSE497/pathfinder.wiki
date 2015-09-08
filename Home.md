@@ -1,9 +1,15 @@
 #  Pathfinder  
 
-[Problem Statement](https://github.com/CSSE497/pathfinder/wiki/Problem-Statement)
+## Project Documentation
 
-[Project Plan](Project Plan)
+[Problem Statement](https://github.com/CSSE497/pathfinder/wiki/Problem-Statement)
 
 [Problem Model](https://github.com/CSSE497/pathfinder/wiki/Problem-Model)
 
 [Class Diagrams](https://github.com/CSSE497/pathfinder/wiki/Class-Diagrams)
+
+## Process Documentation
+
+[Project Plan](Project Plan)
+
+[Common Blog](Common Blog)
