@@ -1,0 +1,9 @@
+# Common Blog
+
+As requested by Dr. Chenoweth, we will keep a "common blog" where we document how the project developed in real time by noting significant* events as they happen. These events include standup meetings, issues, blockages, code progress and reflections on client meetings. This description will probably change as the year goes on and we refine the role of this page.
+
+*significant - The meaning of this is largely up in the air.
+
+### Prior to classes
+* Met with client for brief introductions and a more in-depth view of his vision of the project. The scope was restricted to routing cars on roads in urban areas. The project will be deeply integrated with the public Google Maps APIs.
+* Standup meeting to discuss the role of GitHub in our project. We are going to attempt to do all documentation and product planning via GitHub issues and wikis.
