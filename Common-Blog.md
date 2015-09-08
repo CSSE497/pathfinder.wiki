@@ -7,3 +7,5 @@ As requested by Dr. Chenoweth, we will keep a "common blog" where we document ho
 ### Prior to classes
 * Met with client for brief introductions and a more in-depth view of his vision of the project. The scope was restricted to routing cars on roads in urban areas. The project will be deeply integrated with the public Google Maps APIs.
 * Standup meeting to discuss the role of GitHub in our project. We are going to attempt to do all documentation and product planning via GitHub issues and wikis.
+* Met with the client to discuss technology choices, including AngularJs, Docker and Play Framework.
+* Discussed potential use cases that don't fit in model - carpooling only with your friends.
