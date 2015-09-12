@@ -9,3 +9,6 @@ As requested by Dr. Chenoweth, we will keep a "common blog" where we document ho
 * Standup meeting to discuss the role of GitHub in our project. We are going to attempt to do all documentation and product planning via GitHub issues and wikis.
 * Met with the client to discuss technology choices, including AngularJs, Docker and Play Framework.
 * Discussed potential use cases that don't fit in model - carpooling only with your friends.
+
+### Sept 8 - Sept 15
+* We have spent our last few meetings discussing use cases for our service. If we had contacted Mike over the summer, we would have had a lot more time to brainstorm ideas. -Adam
