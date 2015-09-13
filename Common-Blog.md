@@ -13,3 +13,4 @@ As requested by Dr. Chenoweth, we will keep a "common blog" where we document ho
 ### Sept 8 - Sept 15
 * We have spent our last few meetings discussing use cases for our service. If we had contacted Mike over the summer, we would have had a lot more time to brainstorm ideas. -Adam  
 * Sometimes we get sidetracked for several minutes at our standup meetings. We should save follow up discussions for after the standup. Also, we often end up arguing about things that we are actually in agreement on because of communication issues. - Carter
+* Don't forget not to edit wiki pages while other people are editing. Github doesn't do version control for wiki pages. Discussions could also go better if we decide on things more people know. -David
