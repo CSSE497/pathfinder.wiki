@@ -9,12 +9,7 @@
 
 ## Scope
 
-Pathfinder allow developers to build applications that use Pathfinder SDKs to calculate, access, and maintain routes. After registering an application, a developer can add, remove, and update points and vehicles
-associated with that application, updating clients for that application in real-time. Pathfinder will integrate with Google Maps API to calculate routes and route distances. The project does not involve implementing UI components for Apps that use our service.
-
-## Function
-
-Pathfinder provides Routing as a Service for application developers. It consumes location data as latitude and longitude along with other developer-defined parameters and calculates a route through all of the locations that optimizes some function of the parameters.
+Pathfinder provides Routing as a Service for application developers. It allow developers to build applications that use Pathfinder SDKs to calculate, access, and maintain routes. After registering an application, a developer can add, remove, and update commodities and vehicles associated with that application, updating clients for that application in real-time. Pathfinder will integrate with Google Maps API to calculate routes and route distances. The project does not involve implementing UI components for Apps that use our service.
 
 ## Form
 
