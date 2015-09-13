@@ -1,6 +1,6 @@
 # Agile Process
 
-TBD.
+For our agile process we will be completing one week sprints. At the beginning of each sprint we will conduct a sprint planning meeting. Where we will decide on features to be completed in the next sprint. At the end of each sprint we will conduct code reviews to insure the continued quality of the project. During significant team meetings we will write meeting minutes and put them in the [meeting minutes Github wiki page](https://github.com/CSSE497/pathfinder/wiki/Meeting-Minutes). During each sprint we will be conducting daily stand-up meetings.
 
 # Sprint
 
