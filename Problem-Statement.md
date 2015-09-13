@@ -15,7 +15,7 @@ Pathfinder provides Routing as a Service for application developers. It allow de
 
 ### Performance
 
-Pathfinder should be able to handle many users concurrently updating an Application's routes as well as handle the demands of computing many vehicle route problems at the same time.
+Pathfinder should be able to handle many users concurrently updating an application's routes as well as handle the demands of computing many vehicle route problems at the same time.
 
 ### Usability
 
