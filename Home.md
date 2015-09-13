@@ -13,3 +13,5 @@
 [Project Plan](Project Plan)
 
 [Common Blog](Common Blog)
+
+[Meeting Minutes](Meeting Minutes)
