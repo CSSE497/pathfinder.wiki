@@ -1,4 +1,16 @@
-#  Problem Statement  
+# Problem Statement for Pathfinder
+
+##Summary of Primary Success Criteria
+
+*We will implement and maintain Android, iOS, and JavaScript SDKs
+*Developers can register applications using the Pathfinder website to receive an API key for their app
+*Developers can read, add, remove, and update vehicles and commodities for their registered apps using Pathfinder SDKs
+*Applications using Pathfinder SDKs receive routes that are updated in real-time as vehicles and commodities are added, removed, or updated
+
+## Scope
+
+Pathfinder allow developers to build applications that use Pathfinder SDKs to calculate, access, and maintain routes. After registering an application, a developer can add, remove, and update points and vehicles
+associated with that application, updating clients for that application in real-time. Pathfinder will integrate with Google Maps API to calculate routes and route distances. The project does not involve implementing UI components for Apps that use our service.
 
 ## Function
 
