@@ -33,4 +33,8 @@ Pathfinder will have a free tier to extract developers who may be interested in 
 
 ## Time
 
-This project will be completed over the course of three Rose-Hulman academic quarters. By the end of the first quarter (10 weeks), a minimum viable product (MVP) will be fully built. The specifications of the MVP are yet to be decided.
+Pathfinder will be completed over the course of three Rose-Hulman academic quarters. 
+
+By the end of the first quarter (10 weeks), a minimum viable product (MVP) will be fully built. The specifications of the MVP are yet to be decided.
+
+By the end of the second quarter, Pathfinder will minimally meet the success criteria outlined above. This will provide all of third quarter to add any extra features and fix bugs.
