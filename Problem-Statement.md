@@ -13,11 +13,23 @@ Pathfinder provides Routing as a Service for application developers. It allow de
 
 ## Form
 
+### Performance
+
+Pathfinder should be able to handle many users concurrently updating an Application's routes as well as handle the demands of computing many vehicle route problems at the same time.
+
+### Usability
+
 Pathfinder is accessible via iOS, Android and JavaScript SDKs (as well as the REST service behind them). A developer will register an application using the Pathfinder web site which will provide and client identifier and client secret. These will be used with the SDK to access the routing service.
 
 ## Economy
 
-This project will incur several costs. There is a substantial development cost to build the service and the many client libraries. There is a maintenance/dev-ops cost of keeping the service available. Furthermore there may be a cost of using the Google Routing APIs if our service picks up a dependency on them.
+### Costs
+
+Pathfinder will incur several costs. There is a substantial development cost to build the service and the many client libraries. There is a maintenance/dev-ops cost of keeping the service available. Furthermore there may be a cost of using the Google Routing APIs if our service picks up a dependency on them.
+
+### Revenue
+
+Pathfinder will have a free tier to extract developers who may be interested in using our service. The free tier will come with limitations that are not applied to premium users such as limiting vehicle counts.
 
 ## Time
 
