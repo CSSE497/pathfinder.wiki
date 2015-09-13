@@ -37,4 +37,4 @@ Pathfinder will be completed over the course of three Rose-Hulman academic quart
 
 By the end of the first quarter (10 weeks), a minimum viable product (MVP) will be fully built. The specifications of the MVP are yet to be decided.
 
-By the end of the second quarter, Pathfinder will minimally meet the success criteria outlined above. This will provide all of third quarter to add any extra features and fix bugs.
+By the end of the second quarter, Pathfinder will meet the success criteria outlined above. This will provide all of third quarter to add any extra features and fix bugs.
