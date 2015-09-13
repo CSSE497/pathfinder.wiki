@@ -14,7 +14,7 @@ We will do code reviews and automated testing on each pull request into the deve
 Each sprint is one week.
 
 ### Will you be releasing a working version of the system after each sprint?
-Not yet.
+Once the minimum viable product is completed, which is currently planned to at the end of Fall quarter. Before then no working releases are planned to be released.
 
 
 # Risks
