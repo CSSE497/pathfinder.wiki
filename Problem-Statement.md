@@ -25,7 +25,7 @@ Pathfinder is accessible via iOS, Android and JavaScript SDKs (as well as the RE
 
 ### Costs
 
-Pathfinder will incur several costs. There is a substantial development cost to build the service and the many client libraries. There is a maintenance/dev-ops cost of keeping the service available. Furthermore there may be a cost of using the Google Routing APIs if our service picks up a dependency on them.
+Pathfinder will incur several costs. There is a substantial development cost to build the service and the many client libraries. There is a maintenance/dev-ops cost of keeping the service available. We committed to dedicating at least twelve hours per developer each week. Furthermore there may be a cost of using the Google Routing APIs if our service picks up a dependency on them.
 
 ### Revenue
 
