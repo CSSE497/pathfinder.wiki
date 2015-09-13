@@ -11,4 +11,5 @@ As requested by Dr. Chenoweth, we will keep a "common blog" where we document ho
 * Discussed potential use cases that don't fit in model - carpooling only with your friends.
 
 ### Sept 8 - Sept 15
-* We have spent our last few meetings discussing use cases for our service. If we had contacted Mike over the summer, we would have had a lot more time to brainstorm ideas. -Adam
+* We have spent our last few meetings discussing use cases for our service. If we had contacted Mike over the summer, we would have had a lot more time to brainstorm ideas. -Adam  
+* Sometimes we get sidetracked for several minutes at our standup meetings. We should save follow up discussions for after the standup. Also, we often end up arguing about things that we are actually in agreement on because of communication issues. - Carter
