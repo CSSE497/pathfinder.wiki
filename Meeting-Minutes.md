@@ -11,3 +11,10 @@ Minutes were not taken for the first few meetings of the year. The first meeting
   * https://www.playframework.com/documentation/2.4.x/JavaDatabase
   * http://www.oracle.com/technetwork/java/index-136695.html
 * Discussed the separation of the web application server from the backend API server.
+
+
+# September 16 - Prof Meeting, 9:55am
+* User stories could be APIs
+* Get user stories from Mike ASAP
+* Turn all user stories into Github issues
+* Add mention to Google Maps API under the 'Time' heading of the problem statement
