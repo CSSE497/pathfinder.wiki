@@ -17,4 +17,25 @@ Minutes were not taken for the first few meetings of the year. The first meeting
 * User stories could be APIs
 * Get user stories from Mike ASAP
 * Turn all user stories into Github issues
-* Add mention to Google Maps API under the 'Time' heading of the problem statement
+* Add mention to Google Maps API under the 'Time' heading of the problem statement  
+
+
+# September 16 - Client Meeting, 4:30pm
+* Yes to JS SDK  
+* No general Java/OSX support  
+* No directly hitting API endpoints  
+* Sockets/Real-time updates for routes  
+* All API calls should be available through sockets  
+* 'Define your own comparator' through the web dashboard  
+* Client libraries are not administrative  
+* DSL for users to define routing function  
+* Final details about clusters TBD  
+* Keep user stories general (i.e. no 'as an uber driver ...')  
+* Separate stories into two groups: Admin and Client  
+* Permissions System  
+* Clients mint tokens  
+* Write down GCP problems  
+* Wiki thoughts on GCP (including things like stale documentation)  
+* Developer docs - Java/Apple  
+* Sample Apps  
+* Apiary Docs  
