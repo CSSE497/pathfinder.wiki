@@ -21,3 +21,4 @@ As requested by Dr. Chenoweth, we will keep a "common blog" where we document ho
 * So far we are starting to pick up the pace. Using the Play framework is definitely the most difficult part of the project. -David
 * Some thing we need to work is asking our client more questions earlier. He has been very helpful when we ask questions clarifying parts of the project. But when we don't ask questions about a certain part we let it sit there not working on it. -David
 * Using Google Hangouts with our client has been very helpful. The Hangouts seem to be very productive overall. -David
+* I think the client meetings have gone very well overall. However, I think we could step it up in terms of communications outside the meeting. We have gotten blocked a few times, waiting for a client meeting to occur. -Adam
