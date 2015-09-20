@@ -8,6 +8,8 @@
 
 [Class Diagrams](https://github.com/CSSE497/pathfinder/wiki/Class-Diagrams)
 
+[Database Setup](https://github.com/CSSE497/pathfinder/wiki/Database-Setup-Process)
+
 ## Process Documentation
 
 [Project Plan](Project Plan)
