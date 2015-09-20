@@ -1,0 +1,1 @@
+Follow the instructions on [GCP Postgres setup](https://cloud.google.com/solutions/setup-postgres) and [GCP persistent disk setup](https://cloud.google.com/solutions/setup-postgres-data-disk).
