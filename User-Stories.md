@@ -12,4 +12,6 @@
 
 * As a UI for a vehicle, I want to be able to add or remove a vehicle to a specified cluster.
 
-* As a driver's UI, I want to be able to periodically update the vehicle's position.
+* As a UI for a vehicle, I want to be able to periodically update the vehicle's position.
+
+* As a UI for a vehicle, I want to be able to add a commodity to the vehicle
