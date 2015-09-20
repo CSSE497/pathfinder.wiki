@@ -16,3 +16,8 @@ As requested by Dr. Chenoweth, we will keep a "common blog" where we document ho
 * Don't forget not to edit wiki pages while other people are editing. Github doesn't do version control for wiki pages. Discussions could also go better if we decide on things more people know. -David
 * I think we should start writing more code, I understand that we should try to learn what to do and what Mike wants, but we should be less apprehensive, it’s okay to mess up a little, especially since we can learn from our mistakes. I also feel like we often get caught up in minor details during our standups. -Dan
 * What went well in Junior project last year: We did a good job of defining what features were part of each sprint. There wasn't much ambiguity as to what we were supposed to be doing. What didn't go well: Testing. Nothing was tested thoroughly and many bugs cropped up because of it. Also, it was annoying that we had to coordinate between several different websites to do our tasks: { Google Doc, GitHub Wikis, Trello }. -Adam
+
+### Sept 16 - 23
+* So far we are starting to pick up the pace. Using the Play framework is definitely the most difficult part of the project. -David
+* Some thing we need to work is asking our client more questions earlier. He has been very helpful when we ask questions clarifying parts of the project. But when we don't ask questions about a certain part we let it sit there not working on it. -David
+* Using Google Hangouts with our client has been very helpful. The Hangouts seem to be very productive overall. -David
