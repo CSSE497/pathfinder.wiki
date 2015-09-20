@@ -15,3 +15,11 @@
 * As a UI for a vehicle, I want to be able to periodically update the vehicle's position.
 
 * As a UI for a vehicle, I want to be able to add a commodity to the vehicle
+
+* As a developer, I would like to be able to create, modify, and delete clusters through the pathfinder websites
+
+* As a developer, I would like to be able to use custom parameters for my vehicles
+
+* As a developer, I would like to be able to use custom parameters for the commodities
+
+* As a developer, I would like to be able to define custom comparators for my clusters using an intuitive, easy to use DSL
