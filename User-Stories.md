@@ -11,7 +11,7 @@
 
 * As a developer, I would like to be able to define custom comparators for the routing algorithm using an intuitive, easy to use DSL
 
-# Mobile
+# Pathfinder SDK
 
 * As a mobile app, I want to be able add commodities to a cluster when a commodity needs a vehicle
 
