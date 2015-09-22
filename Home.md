@@ -10,7 +10,9 @@
 
 [User Stories](User Stories)
 
-[Database Setup](https://github.com/CSSE497/pathfinder/wiki/Database-Setup-Process)
+[Database Setup](https://github.com/CSSE497/pathfinder/wiki/Database-Setup-Process)  
+
+[Database Schema](https://github.com/CSSE497/pathfinder/wiki/Database-Schema)
 
 ## Process Documentation
 
