@@ -40,11 +40,11 @@ Minutes were not taken for the first few meetings of the year. The first meeting
 * Sample Apps  
 * Apiary Docs  
 
-# September 23
+# September 23 - Client Meeting
 * Features to work on next sprint
   * Authenticated Requests
   * Clusters
-  * Websockets
+  * Websockets - expose crud API and listen to crud events
 * Cluster Hierarchy
   * Recursive Tree Structure
   * Cluster Permissions apply to sub-clusters
