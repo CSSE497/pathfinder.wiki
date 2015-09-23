@@ -39,3 +39,16 @@ Minutes were not taken for the first few meetings of the year. The first meeting
 * Developer docs - Java/Apple  
 * Sample Apps  
 * Apiary Docs  
+
+# September 23
+* Choosing features to work on next sprint
+  * Authenticated Requests
+  * Clusters
+  * Websockets
+* Cluster Hierarchy
+  * Recursive Tree Structure
+  * Cluster Permissions apply to sub-clusters
+* Permissions
+  * Are cluster leveled
+  * Read and Write permissions
+  * Permissions to a cluster apply to all of its sub-clusters
