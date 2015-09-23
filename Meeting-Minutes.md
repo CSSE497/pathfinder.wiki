@@ -41,7 +41,7 @@ Minutes were not taken for the first few meetings of the year. The first meeting
 * Apiary Docs  
 
 # September 23
-* Choosing features to work on next sprint
+* Features to work on next sprint
   * Authenticated Requests
   * Clusters
   * Websockets
@@ -50,5 +50,5 @@ Minutes were not taken for the first few meetings of the year. The first meeting
   * Cluster Permissions apply to sub-clusters
 * Permissions
   * Are cluster leveled
-  * Read and Write permissions
+  * Separated into read and write permissions
   * Permissions to a cluster apply to all of its sub-clusters
