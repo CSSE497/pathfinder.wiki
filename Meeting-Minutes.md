@@ -42,12 +42,13 @@ Minutes were not taken for the first few meetings of the year. The first meeting
 
 # September 23 - Client Meeting
 * Features to work on next sprint
-  * Authenticated Requests
-  * Clusters
+  * Authenticating Requests
+  * Clusters - create on website and specify in web-service
   * Websockets - expose crud API and listen to crud events
 * Cluster Hierarchy
   * Recursive Tree Structure
   * Cluster Permissions apply to sub-clusters
+  * A cluster contains Vehicles, commodities, and sub-clusters
 * Permissions
   * Are cluster leveled
   * Separated into read and write permissions
