@@ -14,6 +14,8 @@
 
 [Database Schema](https://github.com/CSSE497/pathfinder/wiki/Database-Schema)
 
+[AuthN and AuthZ](AuthN-and-AuthZ)
+
 ## Process Documentation
 
 [Project Plan](Project Plan)
