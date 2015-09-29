@@ -4,21 +4,31 @@ Minutes are not kept for daily stand-ups. They are only kept for significant tea
 
 Minutes were not taken for the first few meetings of the year. The first meeting with recorded minutes was on September 13.
 
-# September 13 - Team Meeting, 1pm
-* Each member shared knowledge of the Play Framework acquired throughout the week with the rest of the team.
-* Dan explained his research into the Google Maps API. No Java/Scala client exists, only a web API. This API can be used to find distance and time between geographical points.
-* Team discussed database for backend. Play Framework is tied to JDBC. From the list of databases with Oracle approved JDBC drivers we selected PostgreSQL due to team familiarity.
-  * https://www.playframework.com/documentation/2.4.x/JavaDatabase
-  * http://www.oracle.com/technetwork/java/index-136695.html
-* Discussed the separation of the web application server from the backend API server.
+# September 29 - Client Meeting  
+*  Developers should be able to mint their own tokens for cluster r/w access  
+*  Avoid having devs keep track of their own tokens  
+*  Tokens can grant permissions to a set of clusters  
+*  SDK token cache = good idea  
+*  Demo next week. Then, next ~5 weeks on client libraries  
+*  Dynamic Swift Framework for iOS  
+*  Apiary is sufficient API docs  
+*  JSDox  
+*  appledoc  
+*  **Bigger focus moving forward on internal documentation (e.g. building, testing, etc)**
 
-
-# September 16 - Prof Meeting, 9:55am
-* User stories could be APIs
-* Get user stories from Mike ASAP
-* Turn all user stories into Github issues
-* Add mention to Google Maps API under the 'Time' heading of the problem statement  
-
+# September 23 - Client Meeting
+* Features to work on next sprint
+  * Authenticating Requests
+  * Clusters - create on website and specify in web-service
+  * Websockets - expose crud API and listen to crud events
+* Cluster Hierarchy
+  * Recursive Tree Structure
+  * Cluster Permissions apply to sub-clusters
+  * A cluster contains Vehicles, commodities, and sub-clusters
+* Permissions
+  * Are cluster leveled
+  * Separated into read and write permissions
+  * Permissions to a cluster apply to all of its sub-clusters  
 
 # September 16 - Client Meeting, 4:30pm
 * Yes to JS SDK  
@@ -40,16 +50,16 @@ Minutes were not taken for the first few meetings of the year. The first meeting
 * Sample Apps  
 * Apiary Docs  
 
-# September 23 - Client Meeting
-* Features to work on next sprint
-  * Authenticating Requests
-  * Clusters - create on website and specify in web-service
-  * Websockets - expose crud API and listen to crud events
-* Cluster Hierarchy
-  * Recursive Tree Structure
-  * Cluster Permissions apply to sub-clusters
-  * A cluster contains Vehicles, commodities, and sub-clusters
-* Permissions
-  * Are cluster leveled
-  * Separated into read and write permissions
-  * Permissions to a cluster apply to all of its sub-clusters
+# September 16 - Prof Meeting, 9:55am
+* User stories could be APIs
+* Get user stories from Mike ASAP
+* Turn all user stories into Github issues
+* Add mention to Google Maps API under the 'Time' heading of the problem statement  
+  
+# September 13 - Team Meeting, 1pm
+* Each member shared knowledge of the Play Framework acquired throughout the week with the rest of the team.
+* Dan explained his research into the Google Maps API. No Java/Scala client exists, only a web API. This API can be used to find distance and time between geographical points.
+* Team discussed database for backend. Play Framework is tied to JDBC. From the list of databases with Oracle approved JDBC drivers we selected PostgreSQL due to team familiarity.
+  * https://www.playframework.com/documentation/2.4.x/JavaDatabase
+  * http://www.oracle.com/technetwork/java/index-136695.html
+* Discussed the separation of the web application server from the backend API server.
