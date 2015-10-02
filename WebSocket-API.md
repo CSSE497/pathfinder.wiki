@@ -1,15 +1,18 @@
 # Vehicles
 
 ## Read Vehicle
-```
+
 ### Request
+```
 {
    "read": {
      "model":"Vehicle",
      "id":4
     }
 }
+```
 ### Response
+```
 {
     "model":{
       "model":"Vehicle",
