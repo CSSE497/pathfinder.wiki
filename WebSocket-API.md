@@ -59,7 +59,7 @@ A new vehicle requires a latitude, longitude, and capacity
     "value":{
       "latitude":0.123,
       "longitude":0.456,
-      "capacitor":4
+      "capacity":4
     }
   }
 }
