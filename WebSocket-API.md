@@ -266,7 +266,57 @@ Like a vehicle, you delete the commodity by specifying its id
        "endLatitude":1.2,
        "endLongitude":66,
        "param":4
+     }{
+       "id":6,
+       "startLatitude":0.123,
+       "startLongitude":0.456,
+       "endLatitude":1.2,
+       "endLongitude":66,
+       "param":4
      }
    }
 }
 ```
+
+# Clusters
+
+Unlike vehicles and commodities, clusters may not be created or deleted from the websocket api, they can be read and updated though
+
+
+## Reading a cluster
+
+### Request
+
+```
+{
+   "read":{
+     "model":"Cluster",
+     "id":8
+   }
+}
+```
+### Response
+```
+{
+   "model":{
+      "model":"Cluster",
+      "value":{
+        "id": 10,
+        "parent":8,
+        "vehicles":[
+            { "id": 1, "latitude":19, "longitude":77, "capacity":3 },
+            { "id": 2, "latitude":10, "longitude":22, "capacity":4 },
+            { "id": 3, "latitude":21, "longitude":31, "capacity":2 }
+        ],
+        "commodities":[
+            { "id":6,                "param":4,
+              "startLatitude":0.123, "startLongitude":0.456,
+              "endLatitude":1.2,     "endLongitude":66 },
+            { "id":8,              "param":3,
+              "startLatitude":923, "startLongitude":5.756,
+              "endLatitude":77,    "endLongitude":606 }
+        ],
+        "subClusters":[15,18]
+     }
+  }
+}
