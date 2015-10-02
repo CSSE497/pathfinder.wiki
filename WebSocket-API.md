@@ -242,6 +242,8 @@ An update is similar to a create except you need so specify the id of the row th
 ```
 ## Deleting a Commodity
 
+Like a vehicle, you delete the commodity by specifying its id
+
 ### Request
 ```
 {
