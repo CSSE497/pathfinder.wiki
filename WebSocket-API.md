@@ -137,3 +137,137 @@ An update is similar to a create except you need so specify the id of the row th
    }
 }
 ```
+
+
+
+
+
+# Commodities
+
+## Read Commodities
+
+Reading Commodities is similar to reading vehicles, you just use Commodity instead of Vehicle for the type field
+
+
+### Request
+
+```
+{
+   "read": {
+     "model":"Commodity",
+     "id":4
+    }
+}
+```
+### Response
+The response has a model object that contains the commodity
+
+```
+{
+    "model":{
+      "model":"Commodity",
+      "value":{
+        "id":4,
+        "longitude":2,
+        "latitude":7,
+        "capacity":6
+      }
+    }
+}
+```
+## Create Commodity
+
+### Request
+A new commodity requires a startLatitude, startLongitude, endLatitude, endLongitude, and a param
+```
+{
+  "create":{
+    "model":"Commodity",
+    "value":{
+      "startLatitude":0.123,
+      "startLongitude":0.456,
+      "endLatitude":0.789,
+      "endLongitude":0.101
+      "param":4
+    }
+  }
+}
+```
+### Response
+The response is an object with created which has the Commodity
+```
+{
+   "created":{
+     "model":"Commodity",
+     "value":{
+        "id":20,
+      "startLatitude":0.123,
+      "startLongitude":0.456,
+      "endLatitude":0.789,
+      "endLongitude":0.101
+      "param":4
+    }
+     }
+   }
+}
+```
+## Update Commodity
+
+### Request
+
+An update is similar to a create except you need so specify the id of the row that you are updating, for an update, no fields are required for a commodity.
+
+```
+{
+   "update":{
+     "model":"Commodity",
+     "id":6,
+     "value":{
+       "endLatitude":1.2,
+       "endLongitude":66
+     }
+   }
+}
+```
+### Response
+```
+{
+   "updated":{
+     "model":"Vehicle",
+     "value":{
+      "id":6
+      "startLatitude":0.123,
+      "startLongitude":0.456,
+       "endLatitude":1.2,
+       "endLongitude":66
+      "param":4
+     }
+  }
+}
+```
+## Delete Vehicle
+
+### Request
+```
+{
+   "delete":{
+     "model":"Vehicle",
+     "id":4
+   }
+}
+```
+
+### Response
+```
+{
+   "deleted":{
+     "model":"Vehicle",
+     "value":{
+       "id":4,
+       "latitude":40,
+       "longitude":30,
+       "capacity": 10
+     }
+   }
+}
+```
