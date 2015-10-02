@@ -25,6 +25,8 @@
 }
 ```
 ## Create Vehicle
+
+### Request
 ```
 {
   "create":{
@@ -35,6 +37,20 @@
       "capacitor":4
     }
   }
+}
+```
+### Response
+```
+{
+   "created":{
+     "model":"Vehicle",
+     "value":{
+        "id":20,
+        "latitude":0.123,
+        "longitude":0.456,
+        "capacitor":4
+     }
+   }
 }
 ```
 ## Update Vehicle
