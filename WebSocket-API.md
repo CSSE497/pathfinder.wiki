@@ -83,11 +83,28 @@
 }
 ```
 ## Delete Vehicle
+
+### Request
 ```
 {
    "delete":{
      "model":"Vehicle",
      "id":4
+   }
+}
+```
+
+### Response
+```
+{
+   "deleted":{
+     "model":"Vehicle",
+     "value":{
+       "id":4,
+       "latitude":40,
+       "longitude":30,
+       "capacity": 10
+     }
    }
 }
 ```
