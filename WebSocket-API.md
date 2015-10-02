@@ -103,10 +103,10 @@ An update is similar to a create except you need so specify the id of the row th
    "updated":{
      "model":"Vehicle",
      "value":{
-      "id":6
-      "latitude":0.123,
-      "longitude":0.456,
-      "capacitor":4
+       "id":6,
+       "latitude":0.123,
+       "longitude":0.456,
+       "capacitor":4
      }
   }
 }
@@ -138,16 +138,11 @@ An update is similar to a create except you need so specify the id of the row th
 }
 ```
 
-
-
-
-
 # Commodities
 
 ## Read Commodities
 
 Reading Commodities is similar to reading vehicles, you just use Commodity instead of Vehicle for the type field
-
 
 ### Request
 
