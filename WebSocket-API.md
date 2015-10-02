@@ -3,7 +3,22 @@
 ## Read Vehicle
 
 In order to read a vehicle, you use read, specifying the vehicle model and its id
+```
+var vehicle;
 
+socket.onmessage = function(msg){
+    var resp = msg.data;
+    vehicle = resp.model.value;
+}
+
+var msg = {
+  "read":{
+    "model":"Vehicle",
+    "id":4
+  }
+};
+socket.send(Json.stringify(msg));
+```
 ### Request
 ```
 {
@@ -16,23 +31,6 @@ In order to read a vehicle, you use read, specifying the vehicle model and its i
 ### Response
 
 The reponse stores the requested vehicle in the value field, here is how to read the vehicle from a socket
-```
-var vehicle;
-
-socket.onmessage = function(msg){
-    var resp = msg.data;
-    vehicle = resp.model.value;
-}
-
-var msg = {
-  "model":{
-    "model":"Vehicle",
-    "id":4
-  }
-};
-socket.send(Json.stringify(msg));
-
-```
 
 
 ```
