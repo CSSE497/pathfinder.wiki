@@ -65,6 +65,7 @@ A new vehicle requires a latitude, longitude, and capacity
 }
 ```
 ### Response
+The response is an object with created which has the vehicle as the value
 ```
 {
    "created":{
