@@ -279,8 +279,7 @@ Like a vehicle, you delete the commodity by specifying its id
 
 # Clusters
 
-Unlike vehicles and commodities, clusters may not be created or deleted from the websocket api, they can be read and updated though
-
+Clusters, like vehicles and commodities, can be updated, read, created and deleted
 
 ## Reading a cluster
 
@@ -316,6 +315,36 @@ Unlike vehicles and commodities, clusters may not be created or deleted from the
               "endLatitude":77,    "endLongitude":606 }
         ],
         "subClusters":[15,18]
+     }
+  }
+}
+```
+## Creating a cluster
+
+cluster creates a very similar the other kinds of creates, a cluster requires a parent id
+
+### Request
+
+{
+  "create": {
+    "model":"Cluster",
+    "value":{
+      "parent":100
+    }
+  }
+}
+
+### Response
+```
+{
+   "created": {
+     "model":"Cluster"
+     "value":{
+       "id":10,
+       "parent":100,
+       "subClusters":[],
+       "commodities":[],
+       "vehicles":[]
      }
   }
 }
