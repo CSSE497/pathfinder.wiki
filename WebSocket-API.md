@@ -258,12 +258,12 @@ An update is similar to a create except you need so specify the id of the row th
    "deleted":{
      "model":"Commodity",
      "value":{
-      "id":6
-      "startLatitude":0.123,
-      "startLongitude":0.456,
+       "id":6,
+       "startLatitude":0.123,
+       "startLongitude":0.456,
        "endLatitude":1.2,
-       "endLongitude":66
-      "param":4
+       "endLongitude":66,
+       "param":4
      }
    }
 }
