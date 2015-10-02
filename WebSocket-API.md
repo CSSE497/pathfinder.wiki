@@ -22,6 +22,7 @@ socket.send(Json.stringify(msg));
 ```
 
 ### Request
+For the request, you specify the Vehicle type and provide the id of the desired Vehicle
 
 ```
 {
@@ -32,7 +33,7 @@ socket.send(Json.stringify(msg));
 }
 ```
 ### Response
-
+The response has a model object that contains the vehicle as the value
 
 ```
 {
@@ -41,7 +42,8 @@ socket.send(Json.stringify(msg));
       "value":{
         "id":4,
         "longitude":2,
-        "latitude":7
+        "latitude":7,
+        "capacity":6
       }
     }
 }
