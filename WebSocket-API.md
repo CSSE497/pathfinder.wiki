@@ -2,6 +2,8 @@
 
 ## Read Vehicle
 
+In order to read a vehicle, you use read, specifying the vehicle model and its id
+
 ### Request
 ```
 {
@@ -12,6 +14,18 @@
 }
 ```
 ### Response
+
+The reponse stores the requested vehicle in the value field
+```
+var vehicle;
+
+socket.onmessage = function(msg){
+    var resp = msg.data;
+    vehicle = resp.model.value;
+}
+```
+
+
 ```
 {
     "model":{
