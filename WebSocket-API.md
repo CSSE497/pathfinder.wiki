@@ -54,15 +54,32 @@
 }
 ```
 ## Update Vehicle
+
+### Request
 ```
 {
    "update":{
      "model":"Vehicle",
+     "id":6,
      "value":{
        "latitude":1.2,
        "longitude":66
      }
    }
+}
+```
+### Response
+```
+{
+   "updated":{
+     "model":"Vehicle",
+     "value":{
+      "id":6
+      "latitude":0.123,
+      "longitude":0.456,
+      "capacitor":4
+     }
+  }
 }
 ```
 ## Delete Vehicle
