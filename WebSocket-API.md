@@ -2,10 +2,22 @@
 
 ## Read Vehicle
 ```
+### Request
 {
    "read": {
      "model":"Vehicle",
      "id":4
+    }
+}
+### Response
+{
+    "model":{
+      "model":"Vehicle",
+      "value":{
+        "id":4,
+        "longitude":2,
+        "latitude":7
+      }
     }
 }
 ```
