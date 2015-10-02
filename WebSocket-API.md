@@ -83,7 +83,7 @@ The response is an object with created which has the vehicle as the value
 
 ### Request
 
-An update is similar to a create except you need so specify the id of the row that you are updating, for an update, you do not need any fields.
+An update is similar to a create except you need so specify the id of the row that you are updating, for an update, no fields are required for a vehicle.
 
 ```
 {
