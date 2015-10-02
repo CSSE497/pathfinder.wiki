@@ -51,6 +51,7 @@ The response has a model object that contains the vehicle as the value
 ## Create Vehicle
 
 ### Request
+A new vehicle requires a latitude, longitude, and capacity
 ```
 {
   "create":{
