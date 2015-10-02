@@ -195,13 +195,12 @@ The response is an object with created which has the Commodity
    "created":{
      "model":"Commodity",
      "value":{
-        "id":20,
-      "startLatitude":0.123,
-      "startLongitude":0.456,
-      "endLatitude":0.789,
-      "endLongitude":0.101
-      "param":4
-    }
+       "id":20,
+       "startLatitude":0.123,
+       "startLongitude":0.456,
+       "endLatitude":0.789,
+       "endLongitude":0.101
+       "param":4
      }
    }
 }
