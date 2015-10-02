@@ -320,3 +320,54 @@ Unlike vehicles and commodities, clusters may not be created or deleted from the
      }
   }
 }
+```
+## Updating a cluster
+
+Cluster Updates can be used to add a bunch of vehicles or commodities to a cluster, like updates for commodities and reads, it uses the update message except the model is now Cluster
+
+### Request
+```
+{
+  "update": {
+    "model": "Cluster"
+    "id":    13,
+    "value": {
+      "vehicles": [
+        { "latitude":1, "longitude":2, "capacity":5 }
+      ],
+      "commodities": [
+        { "startLatitude":10,  "endLatitude":11,
+          "startLongitude":11, "endLongitude":9,
+          "param":6 }
+      ]
+    }
+  }
+}
+```
+###Response
+
+```
+{
+  "update": {
+    "model": "Cluster"
+    "value": {
+      "id":12,
+      "vehicles": [
+        { "id":2,  "latitude":6, "longitude":3, "capacity":3 },
+        { "id":30, "latitude":1, "longitude":2, "capacity":5 }
+      ],
+      "commodities": [
+        { "startLatitude":10,  "endLatitude":11,
+          "startLongitude":11, "endLongitude":9,
+          "param":6 },
+        { "startLatitude":12,  "endLatitude":1,
+          "startLongitude":11, "endLongitude":0,
+          "param":6            "id":30},
+        { "startLatitude":10,  "endLatitude":11,
+          "startLongitude":11, "endLongitude":9,
+          "param":6            "id":100}
+      ]
+    }
+  }
+}
+```
