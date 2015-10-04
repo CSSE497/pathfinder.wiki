@@ -324,7 +324,7 @@ Clusters, like vehicles and commodities, can be updated, read, created and delet
 cluster creates a very similar the other kinds of creates, a cluster requires a parent id
 
 ### Request
-
+```
 {
   "create": {
     "model":"Cluster",
@@ -333,7 +333,7 @@ cluster creates a very similar the other kinds of creates, a cluster requires a 
     }
   }
 }
-
+```
 ### Response
 ```
 {
