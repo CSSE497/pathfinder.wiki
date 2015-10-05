@@ -16,6 +16,8 @@
 
 [AuthN and AuthZ](AuthN-and-AuthZ)
 
+[Websocket API](Websocket API)
+
 ## Process Documentation
 
 [Project Plan](Project Plan)
