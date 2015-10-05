@@ -1,5 +1,13 @@
 #  Pathfinder  
 
+## Developer Documentation
+
+[Websocket API](Websocket API)
+
+[Database Schema](https://github.com/CSSE497/pathfinder/wiki/Database-Schema)
+
+[AuthN and AuthZ](AuthN-and-AuthZ)
+
 ## Project Documentation
 
 [Problem Statement](https://github.com/CSSE497/pathfinder/wiki/Problem-Statement)
@@ -11,12 +19,6 @@
 [User Stories](User Stories)
 
 [Database Setup](https://github.com/CSSE497/pathfinder/wiki/Database-Setup-Process)  
-
-[Database Schema](https://github.com/CSSE497/pathfinder/wiki/Database-Schema)
-
-[AuthN and AuthZ](AuthN-and-AuthZ)
-
-[Websocket API](Websocket API)
 
 ## Process Documentation
 
