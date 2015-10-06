@@ -8,7 +8,7 @@ In order to use our service, a developer needs to do the following:
 
 # Authorization
 
-All SDK commands are authenticated on the "cluster" level. That is, every cluster has a private key that needs to be sent as an "Authorization" header on each read or write request. These keys are returned by the service when the cluster is created.
+All SDK commands are authenticated on the "cluster" level. That is, every cluster mints access tokens that needs to be sent as an "Authorization" header on each read or write request. These keys are returned by the service when the cluster is created and can be reacquired using the application key. The access tokens expire after 2 hours. Refresh tokens may be sent with the access tokens that can be used to refresh the access token without requiring the application key.
 
 
 ## Application Key
