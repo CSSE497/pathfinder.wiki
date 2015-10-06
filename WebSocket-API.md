@@ -399,3 +399,38 @@ Cluster Updates can be used to add a bunch of vehicles or commodities to a clust
   }
 }
 ```
+# Routes
+
+The user can obtain a route for any vehicle or commodity
+
+## Get a vehicle's route
+
+The route request requires the vehicle id
+
+### Request
+```
+{
+  "route":{
+    "model":"Vehicle"
+    "id":78
+  }
+}
+```
+### Response
+The route contains an array of actions which each have a position and a commodity id
+```
+{
+  "routed":{
+    "model":"Vehicle"
+    "value":{
+      "Vehicle":78
+      "actions":[
+        { "action":"start","latitude":100,"longitude":-150 },
+        { "action":"pickup","latitude":20,"longitude":5,"commodityId":43 },
+        { "action":"pickup","latitude":12,"longitude":20,"commodityId":61 },
+        { "action":"dropoff","latitude":2,"longitude":30,"commodityId":43 },
+        { "action":"dropoff","latitude":5,"longitude":12,"commodityId":61}
+      ]
+    }
+  }
+}
