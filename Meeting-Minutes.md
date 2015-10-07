@@ -4,6 +4,17 @@ Minutes are not kept for daily stand-ups. They are only kept for significant tea
 
 Minutes were not taken for the first few meetings of the year. The first meeting with recorded minutes was on September 13.
 
+# October 7 - Prof Meeting, 9:55am
+* Demo
+* Next sprint will have no new features
+  * Increase test features
+  * Fix bugs
+* After the next sprint we will switch to two week sprints
+  * So that features are better quality
+* Clusters need to be implemented so that data doesn’t interfere with different people
+* Need to document SDKs
+
+
 # September 29 - Client Meeting  
 *  Developers should be able to mint their own tokens for cluster r/w access  
 *  Avoid having devs keep track of their own tokens  
