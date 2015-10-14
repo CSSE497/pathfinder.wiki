@@ -35,4 +35,5 @@ As requested by Dr. Chenoweth, we will keep a "common blog" where we document ho
 own and make sure that our code works. I also think that we need to fix up some of the code we hastly written to complete the demo. I do feel like the team is communicating better though. - Daniel
 
 ### Oct 8 - 13
-* Our code quality is moderate. At the beginning of the quarter, we strived to have extensive code coverage and code review. However as our clients demands have increased at an quick pace, those original desires for quality have fallen to the wayside a bit. - Adam
+* Our code quality is moderate. At the beginning of the quarter, we strived to have extensive code coverage and code review. However as our clients demands have increased at an quick pace, those original desires for quality have fallen to the wayside a bit. - Adam  
+* I think that we let our velocity get a little too high last sprint such that we weren't able to stay up on test coverage. We ended up having to take an extra week to go back and un-cut corners from our demo. We have a good framework in place to ensure high-quality code (C.I., pull requests, etc.), but we need to make sure we build in time in our sprints to use them appropriately.
