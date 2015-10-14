@@ -4,6 +4,14 @@ Minutes are not kept for daily stand-ups. They are only kept for significant tea
 
 Minutes were not taken for the first few meetings of the year. The first meeting with recorded minutes was on September 13.
 
+# October 14 - Prof Meeting, 9:55am
+* Refactoring week
+  * Added test coverage
+  * Travis CI to test
+  * Coveralls for test coverage
+  * Fixed bugs
+* Moving to two week sprints
+
 # October 7 - Prof Meeting, 9:55am
 * Demo
 * Next sprint will have no new features
