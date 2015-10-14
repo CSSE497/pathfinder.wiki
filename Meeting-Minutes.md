@@ -11,6 +11,11 @@ Minutes were not taken for the first few meetings of the year. The first meeting
   * Coveralls for test coverage
   * Fixed bugs
 * Moving to two week sprints
+* Sprint 5
+  * iOS dynamic library
+  * Cluster based routing
+  * JS library
+  * Authentication
 
 # October 7 - Prof Meeting, 9:55am
 * Demo
