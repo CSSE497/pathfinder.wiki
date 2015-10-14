@@ -33,3 +33,6 @@ As requested by Dr. Chenoweth, we will keep a "common blog" where we document ho
 * Our team communication exists in several different ways: in person standup meetings, text messages/groupme and GitHub. We have been increasingly using GitHub the past two weeks and I'm really enjoying it. It allows us to organize our discussions and keeps a record of the discussions that people have had on various topics that I wasn't involved on. For instance, this last sprint, I worked mainly on the backend server and the iOS sample app, but I was able to view Carter and David's discussion regarding the webserver and webclient on their GitHub issues and pull requests. - Adam
 * It is great that we got a working demo. I feel like we worked too quickly this sprint and we should slow d
 own and make sure that our code works. I also think that we need to fix up some of the code we hastly written to complete the demo. I do feel like the team is communicating better though. - Daniel
+
+### Oct 8 - 13
+* Our code quality is moderate. At the beginning of the quarter, we strived to have extensive code coverage and code review. However as our clients demands have increased at an quick pace, those original desires for quality have fallen to the wayside a bit. - Adam
