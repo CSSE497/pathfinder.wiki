@@ -3,21 +3,23 @@
 In order to use our service, a developer needs to do the following:
 
 1. Navigate to [http://pathfinder.io](http://pathfinder.io).
-2. Register a new account with Pathfinder
-3. Create an application and receive an application key
+2. Register a new account with Pathfinder.
+3. Create a Pathfinder application and receive an API key.
+4. Provide an OpenID Connect signature verifying public key to the Pathfinder application.
 
-# Authorization
+# Easy Authentication Flow
+![Easy authentication flow diagram](https://github.com/CSSE497/pathfinder/blob/gh-pages/images/easy_flow_sequence_diagram.png)
 
-All SDK commands are authenticated on the "cluster" level. That is, every cluster mints access tokens that needs to be sent as an "Authorization" header on each read or write request. These keys are returned by the service when the cluster is created and can be reacquired using the application key. The access tokens expire after 2 hours. Refresh tokens may be sent with the access tokens that can be used to refresh the access token without requiring the application key.
+Note, dashed lines are HTTP requests and solid lines are socket requests.
 
+First, the developer of the application must set the application's global permissions to allow all requests. In easy authentication flow, the developer sends the Pathfinder server the API key, application ID, cluster ID, and a signed OpenID Connect compatible JWT (different for each end-user) to open a socket. Both the API key and application ID are created when the application is created. When the request is sent the OpenID Connect JWT is verified with the provided public and a response is generated. The requested action will be performed if the user is allowed.
 
-## Application Key
+# Hardcore Authentication Flow
+![Hardcore authentication flow diagram](https://github.com/CSSE497/pathfinder/blob/gh-pages/images/hardcore_flow_sequence_diagram.png)
 
-Every application starts with one default cluster in which all other containers, vehicles and commodities must reside. When the developer registers the application, he is assigned an "application key". The application key acts as the private key for the default cluster.
+Note, dashed lines are HTTP requests and solid lines are socket requests.
 
-![Authentication diagram](https://raw.githubusercontent.com/CSSE497/pathfinder/gh-pages/images/authN.jpg)
+First, the developer of the application must set the application's global permissions to deny all requests. In the hardcore authentication flow, the developer's server is the only place the API key is known. The developer must first verify the end-users request for Pathfinder access. The developer's server then uses their API key, application ID, and a signed OpenID Connect compatible JWT (different for each end-user) to set user permissions. The permissions only have to be set once. The developer's server then uses their API key, application ID, and a signed OpenID Connect compatible JWT to request a user key that expires. The user key is then sent to the user. A user may then request a socket with a user key, an application ID, the signed JWT, and a cluster ID. When the request is sent the OpenID Connect JWT is verified with the provided public and a response is generated. The requested action will be performed if the user has permission.
 
-## Authentication key format
-
-Cluster authentication keys and application authentication keys will be implemented as JWTs as described in [RFC7519](https://tools.ietf.org/html/rfc7519). The JWTs will be signed by a private pathfinder key but not encrypted.
-
+# Mixed Authentication Flow
+A developer can tailor the easy and hardcore authentication flows for your service. A developer is free to allow anyone to create commodities, but require user level permissions for creating vehicles. These permissions may be intermixed. The global permissions are first checked and then the user permissions if either allow access the user has access.
