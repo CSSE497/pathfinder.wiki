@@ -8,14 +8,14 @@ In order to use our service, a developer needs to do the following:
 4. Provide an OpenID Connect signature verifying public key to the Pathfinder application.
 
 # Easy Authentication Flow
-![Easy authentication flow diagram](https://github.com/CSSE497/pathfinder/blob/gh-pages/images/easy_flow_sequence_diagram.png)
+![Easy authentication flow diagram](https://github.com/CSSE497/pathfinder/blob/gh-pages/images/easy_flow_sequence_diagram.png?raw=true)
 
 Note, dashed lines are HTTP requests and solid lines are socket requests.
 
 First, the developer of the application must set the application's global permissions to allow all requests. In easy authentication flow, the developer sends the Pathfinder server the API key, application ID, cluster ID, and a signed OpenID Connect compatible JWT (different for each end-user) to open a socket. Both the API key and application ID are created when the application is created. When the request is sent the OpenID Connect JWT is verified with the provided public and a response is generated. The requested action will be performed if the user is allowed.
 
 # Hardcore Authentication Flow
-![Hardcore authentication flow diagram](https://github.com/CSSE497/pathfinder/blob/gh-pages/images/hardcore_flow_sequence_diagram.png)
+![Hardcore authentication flow diagram](https://github.com/CSSE497/pathfinder/blob/gh-pages/images/hardcore_flow_sequence_diagram.png?raw=true)
 
 Note, dashed lines are HTTP requests and solid lines are socket requests.
 
