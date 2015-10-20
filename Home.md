@@ -6,7 +6,7 @@
 
 [Database Schema](https://github.com/CSSE497/pathfinder/wiki/Database-Schema)
 
-[AuthN and AuthZ](AuthN-and-AuthZ)
+[Authentication and Authorization](https://github.com/CSSE497/pathfinder/wiki/Authentication-and-Authorization)
 
 ## Project Documentation
 
