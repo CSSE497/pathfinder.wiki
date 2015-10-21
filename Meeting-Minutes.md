@@ -4,6 +4,16 @@ Minutes are not kept for daily stand-ups. They are only kept for significant tea
 
 Minutes were not taken for the first few meetings of the year. The first meeting with recorded minutes was on September 13.
 
+# October 21 - Prof Meeting, 9:55am
+* Client feedback
+  * Mobile design patterns
+* showing docs
+  * iOS docs
+  * Web docs
+  * Security plan
+* Dan wrote some back-end stuff
+* Coding more next week
+
 # October 14 - Prof Meeting, 9:55am
 * Refactoring week
   * Added test coverage
