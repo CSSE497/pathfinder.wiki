@@ -380,9 +380,9 @@ Deleting a cluster is similar to deleting a commodity or a vehicle
 
 The user can obtain a route for any vehicle or commodity
 
-## Get a vehicle's route
+## Get a route
 
-The route request requires the vehicle id
+The route request requires the model type and its id
 
 ### Request
 ```
@@ -394,8 +394,7 @@ The route request requires the vehicle id
 }
 ```
 ### Response
-The route contains an array of actions which each have a position and a commodity id,
-note that if make a Route request for a cluster, the route value is an array of routes.
+The route contains an array of actions which each have a position and a commodity, note that if a Route request is made for a cluster, the route value is an array of all the routes in the cluster.
 ```
 {
   "routed":{
