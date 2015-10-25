@@ -403,10 +403,11 @@ The route contains an array of actions which each have a position and a commodit
       "Vehicle":{"id":78, "latitude":100, "longitude":-150, "capacity":3},
       "actions":[
         { "action":"start","latitude":100,"longitude":-150 },
-        { "action":"pickup","latitude":20,"longitude":5,"commodityId":43 },
-        { "action":"pickup","latitude":12,"longitude":20,"commodityId":61 },
-        { "action":"dropoff","latitude":2,"longitude":30,"commodityId":43 },
-        { "action":"dropoff","latitude":5,"longitude":12,"commodityId":61}
+        { "action":"pickup","latitude":20,"longitude":5,
+          "commodity":{ "id":20, "startLatitude":20, "startLongitude":5, "endLatitude":5, "endLongitude":12, "param":3},
+        { "action":"pickup","latitude":12,"longitude":20,"commodity":{ "id":21, \\ other commodity fields } },
+        { "action":"dropoff","latitude":2,"longitude":30,"commodityId":{ "id":21, \\ other commodity fields }  },
+        { "action":"dropoff","latitude":5,"longitude":12,"commodityId":{ "id":20, \\ other commodity fields } }
       ]
     }
   }
