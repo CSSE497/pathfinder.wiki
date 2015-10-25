@@ -413,3 +413,54 @@ The route contains an array of actions which each have a position and a commodit
   }
 }
 ```
+# Subscriptions
+You may want to subscribe to clusters or to models so that you are notified of relevant changes. This can be done through subscriptions. When subscribing to a model, you receive Updated messages for whenever it is changed, or a Deleted message when it is deleted. You can also subscribe to clusters to receive notifications on the vehicles or commodities in it
+
+## Cluster Level Subscription
+Here is how to get notifications for whenever a vehicle is changed in a cluster, you can do the same for commodities too.
+
+### Request
+```
+{
+  "subscribe":{
+    "model":"Vehicle",
+    "clusterId":10
+  }
+}
+```
+
+### Response
+```
+{
+  "Subscribed":{
+    "model":"Vehicle",
+    "clusterId":10
+  }
+}
+```
+You now will receive either a Created, Updated or Deleted message whenever a vehicle is created, updated, or deleted in the cluster
+
+## Model Level Subscriptions
+Sometimes you may want to subscribe to a specific vehicle or commodity, such as if you want to receive a vehicle's position in real time. A model level subscription request is similar to a cluster level subscription request.
+
+### Request
+```
+{
+  "subscribe":{
+    "model":"Vehicle",
+    "id":6
+  }
+}
+```
+### Response
+```
+{
+  "subscribed":{
+    "model":"Vehicle",
+    "id":6
+  }
+}
+```
+You now will receive Update messages whenever the vehicle is modified
+
+# RouteSubscriptions
