@@ -394,12 +394,14 @@ The route request requires the vehicle id
 }
 ```
 ### Response
-The route contains an array of actions which each have a position and a commodity id
+The route contains an array of actions which each have a position and a commodity id,
+note that if make a Route request for a cluster, the route value is an array of routes.
 ```
 {
   "routed":{
     "model":"Vehicle"
-    "value":{
+    "value":{"id":78, "latitude":100, "longitude":-150, "capacity":3},
+    "route":{
       "Vehicle":{"id":78, "latitude":100, "longitude":-150, "capacity":3},
       "actions":[
         { "action":"start","latitude":100,"longitude":-150 },
@@ -463,4 +465,24 @@ Sometimes you may want to subscribe to a specific vehicle or commodity, such as 
 ```
 You now will receive Update messages whenever the vehicle is modified
 
-# RouteSubscriptions
+# Route Subscriptions
+Route subscriptions are similar to subscriptions except you receive the subscribed route whenever it changes. You can subscribe to the routes for vehicles, commodities, and clusters. After subscribing, the socket will receive routed messages whenever the subscribed route changes.
+
+### Request
+```
+{
+  "routeSubscribe":{
+    "model":"Vehicles",
+    "id":10
+  }
+}
+```
+### Response
+```
+{
+  "routeSubscribed":{
+    "model":"Vehicles",
+    "id":10
+  }
+}
+```
