@@ -375,6 +375,7 @@ Deleting a cluster is similar to deleting a commodity or a vehicle
      }
   }
 }
+```
 # Routes
 
 The user can obtain a route for any vehicle or commodity
