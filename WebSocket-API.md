@@ -28,7 +28,7 @@ For the request, you specify the Vehicle type and provide the id of the desired 
 {
    "read": {
      "model":"Vehicle",
-     "id":4
+     "id":4,
     }
 }
 ```
@@ -51,7 +51,7 @@ The response has a model object that contains the vehicle as the value
 ## Create Vehicle
 
 ### Request
-A new vehicle requires a latitude, longitude, and capacity
+A new vehicle requires a latitude, longitude, capacity, and clusterId
 ```
 {
   "create":{
@@ -59,7 +59,8 @@ A new vehicle requires a latitude, longitude, and capacity
     "value":{
       "latitude":0.123,
       "longitude":0.456,
-      "capacity":4
+      "capacity":4,
+      "clusterId":3
     }
   }
 }
@@ -173,7 +174,7 @@ The response has a model object that contains the commodity
 ## Create Commodity
 
 ### Request
-A new commodity requires a startLatitude, startLongitude, endLatitude, endLongitude, and a param
+A new commodity requires a startLatitude, startLongitude, endLatitude, endLongitude, a param, and a clusterId
 ```
 {
   "create":{
@@ -183,7 +184,8 @@ A new commodity requires a startLatitude, startLongitude, endLatitude, endLongit
       "startLongitude":0.456,
       "endLatitude":0.789,
       "endLongitude":0.101
-      "param":4
+      "param":4,
+      "clusterId":5
     }
   }
 }
@@ -265,13 +267,6 @@ Like a vehicle, you delete the commodity by specifying its id
        "endLatitude":1.2,
        "endLongitude":66,
        "param":4
-     }{
-       "id":6,
-       "startLatitude":0.123,
-       "startLongitude":0.456,
-       "endLatitude":1.2,
-       "endLongitude":66,
-       "param":4
      }
    }
 }
@@ -279,7 +274,7 @@ Like a vehicle, you delete the commodity by specifying its id
 
 # Clusters
 
-Clusters, like vehicles and commodities, can be updated, read, created and deleted
+Clusters can read, created and deleted
 
 ## Reading a cluster
 
@@ -313,24 +308,21 @@ Clusters, like vehicles and commodities, can be updated, read, created and delet
             { "id":8,              "param":3,
               "startLatitude":923, "startLongitude":5.756,
               "endLatitude":77,    "endLongitude":606 }
-        ],
-        "subClusters":[15,18]
+        ]
      }
   }
 }
 ```
 ## Creating a cluster
 
-cluster creates a very similar the other kinds of creates, a cluster requires a parent id
+clusters can be created from an empty object
 
 ### Request
 ```
 {
   "create": {
     "model":"Cluster",
-    "value":{
-      "parent":100
-    }
+    "value":{ }
   }
 }
 ```
@@ -341,64 +333,48 @@ cluster creates a very similar the other kinds of creates, a cluster requires a 
      "model":"Cluster"
      "value":{
        "id":10,
-       "parent":100,
-       "subClusters":[],
        "commodities":[],
        "vehicles":[]
      }
   }
 }
 ```
-## Updating a cluster
-
-Cluster Updates can be used to add a bunch of vehicles or commodities to a cluster, like updates for commodities and reads, it uses the update message except the model is now Cluster
+## deleting a cluster
+Deleting a cluster is similar to deleting a commodity or a vehicle
 
 ### Request
 ```
 {
-  "update": {
-    "model": "Cluster"
-    "id":    13,
-    "value": {
-      "vehicles": [
-        { "latitude":1, "longitude":2, "capacity":5 }
-      ],
-      "commodities": [
-        { "startLatitude":10,  "endLatitude":11,
-          "startLongitude":11, "endLongitude":9,
-          "param":6 }
-      ]
-    }
+  "delete":{
+    "model":"Cluster",
+    "id":10
   }
 }
 ```
-###Response
-
+### Response
 ```
 {
-  "update": {
-    "model": "Cluster"
-    "value": {
-      "id":12,
-      "vehicles": [
-        { "id":2,  "latitude":6, "longitude":3, "capacity":3 },
-        { "id":30, "latitude":1, "longitude":2, "capacity":5 }
-      ],
-      "commodities": [
-        { "startLatitude":10,  "endLatitude":11,
-          "startLongitude":11, "endLongitude":9,
-          "param":6 },
-        { "startLatitude":12,  "endLatitude":1,
-          "startLongitude":11, "endLongitude":0,
-          "param":6            "id":30},
-        { "startLatitude":10,  "endLatitude":11,
-          "startLongitude":11, "endLongitude":9,
-          "param":6            "id":100}
-      ]
-    }
+   "deleted":{
+      "model":"Cluster",
+      "value":{
+        "id": 10,
+        "parent":8,
+        "vehicles":[
+            { "id": 1, "latitude":19, "longitude":77, "capacity":3 },
+            { "id": 2, "latitude":10, "longitude":22, "capacity":4 },
+            { "id": 3, "latitude":21, "longitude":31, "capacity":2 }
+        ],
+        "commodities":[
+            { "id":6,                "param":4,
+              "startLatitude":0.123, "startLongitude":0.456,
+              "endLatitude":1.2,     "endLongitude":66 },
+            { "id":8,              "param":3,
+              "startLatitude":923, "startLongitude":5.756,
+              "endLatitude":77,    "endLongitude":606 }
+        ]
+     }
   }
 }
-```
 # Routes
 
 The user can obtain a route for any vehicle or commodity
@@ -423,7 +399,7 @@ The route contains an array of actions which each have a position and a commodit
   "routed":{
     "model":"Vehicle"
     "value":{
-      "Vehicle":78
+      "Vehicle":{"id":78, "latitude":100, "longitude":-150, "capacity":3},
       "actions":[
         { "action":"start","latitude":100,"longitude":-150 },
         { "action":"pickup","latitude":20,"longitude":5,"commodityId":43 },
@@ -434,3 +410,4 @@ The route contains an array of actions which each have a position and a commodit
     }
   }
 }
+```
