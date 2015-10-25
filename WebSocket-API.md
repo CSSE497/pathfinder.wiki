@@ -466,7 +466,7 @@ Sometimes you may want to subscribe to a specific vehicle or commodity, such as 
 You now will receive Update messages whenever the vehicle is modified
 
 # Route Subscriptions
-Route subscriptions are similar to subscriptions except you receive the subscribed route whenever it changes. You can subscribe to the routes for vehicles, commodities, and clusters. After subscribing, the socket will receive routed messages whenever the subscribed route changes.
+Route subscriptions are similar to subscriptions except you receive the subscribed route whenever it changes. You can subscribe to the routes for vehicles, commodities, and clusters. After subscribing, the socket will receive Routed messages whenever the subscribed route changes.
 
 ### Request
 ```
