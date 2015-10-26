@@ -485,3 +485,22 @@ Route subscriptions are similar to subscriptions except you receive the subscrib
   }
 }
 ```
+# Get an Application's default cluster
+
+## Request
+```
+{
+  "getApplicationCluster":{
+    "id":"9c4166bb-9535-49e1-8844-1904a0b1f45b"
+  }
+}
+```
+## Response
+```
+{
+  "applicationCluster":{
+    "id":"9c4166bb-9535-49e1-8844-1904a0b1f45b",
+    "clusterId":10
+  }
+}
+```
