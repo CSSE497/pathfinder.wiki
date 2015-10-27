@@ -23,3 +23,6 @@ First, the developer of the application must set the application's global permis
 
 # Mixed Authentication Flow
 A developer can tailor the easy and hardcore authentication flows for your service. A developer is free to allow anyone to create commodities, but require user level permissions for creating vehicles. These permissions may be intermixed. The global permissions are first checked and then the user permissions if either allow access the user has access.
+
+# Future development
+In the future we will remove the requirement of a back-end server offering authenticate users. We will add a service to authenticate users using Google's authentication services.
