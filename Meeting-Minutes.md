@@ -4,6 +4,15 @@ Minutes are not kept for daily stand-ups. They are only kept for significant tea
 
 Minutes were not taken for the first few meetings of the year. The first meeting with recorded minutes was on September 13.
 
+# October 28 - Prof Meeting, 9:55am
+* We had a demo for Mike
+* iOS and JavaScript SDKs are about half done, maybe
+* Scaling Pathfinder
+* Promises
+* Usability study
+* Statuses for Commodities and Vehicles
+* Something about if GCP breaks, how does it work
+
 # October 21 - Prof Meeting, 9:55am
 * Client feedback
   * Mobile design patterns
