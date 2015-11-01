@@ -2,14 +2,23 @@
 
 ## Vehicle
 * id - the unique id for a vehicle, is an integer
-* latitude - a float representing the latitude of the vehicle
-* longitude - a float indicating the longitude of the vehicle
+* latitude/longitude - floats indicating the gps position of the vehicle
 * capacity - an integer indicating the capacity of the vehicle
 * status - indicates the status of the vehicle
-  * "Offline" - vehicle is not being routed
+  * "Offline" - vehicle is not being routed, is the default status
   * "Online" - vehicle can be routed
 
-
+## Commodity
+* id - the unique id for the commodity
+* startLatitude/startLongitude - floats indicating the position the commodity is being picked up from
+* endLatitude/endLongitude - floats indicating the position the commodity is to be dropped off at
+* param - indicates how much capacity the commodity consumes
+* status - indicates the status of the commodity
+  * Inactive - commodity is to be ignored by the router, is the default status
+  * Waiting - commodity is waiting for a vehicle, it should be routed
+  * PickedUp - commodity is traveling in a vehicle
+  * DroppedOff - commodity was dropped off at its destination
+  * Cancelled - commodity was cancelled and should be ignored by the router
 
 # Vehicles
 
