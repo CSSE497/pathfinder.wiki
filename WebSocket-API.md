@@ -1,3 +1,16 @@
+# Models
+
+## Vehicle
+* id - the unique id for a vehicle, is an integer
+* latitude - a float representing the latitude of the vehicle
+* longitude - a float indicating the longitude of the vehicle
+* capacity - an integer indicating the capacity of the vehicle
+* status - indicates the status of the vehicle
+  * "Offline" - vehicle is not being routed
+  * "Online" - vehicle can be routed
+
+
+
 # Vehicles
 
 ## Read Vehicle
@@ -43,6 +56,7 @@ The response has a model object that contains the vehicle as the value
         "id":4,
         "longitude":2,
         "latitude":7,
+        "status":"Online",
         "capacity":6
       }
     }
@@ -60,6 +74,7 @@ A new vehicle requires a latitude, longitude, capacity, and clusterId
       "latitude":0.123,
       "longitude":0.456,
       "capacity":4,
+      "status":"Online",
       "clusterId":3
     }
   }
@@ -75,6 +90,7 @@ The response is an object with created which has the vehicle as the value
         "id":20,
         "latitude":0.123,
         "longitude":0.456,
+        "status":"Online",
         "capacitor":4
      }
    }
@@ -107,6 +123,7 @@ An update is similar to a create except you need so specify the id of the row th
        "id":6,
        "latitude":0.123,
        "longitude":0.456,
+       "status":"Online",
        "capacitor":4
      }
   }
@@ -133,6 +150,7 @@ An update is similar to a create except you need so specify the id of the row th
        "id":4,
        "latitude":40,
        "longitude":30,
+       "status":"Offline",
        "capacity": 10
      }
    }
@@ -166,6 +184,7 @@ The response has a model object that contains the commodity
         "id":4,
         "longitude":2,
         "latitude":7,
+        "status":"PickedUp",
         "capacity":6
       }
     }
@@ -185,6 +204,7 @@ A new commodity requires a startLatitude, startLongitude, endLatitude, endLongit
       "endLatitude":0.789,
       "endLongitude":0.101
       "param":4,
+      "status":"Waiting",
       "clusterId":5
     }
   }
@@ -201,7 +221,8 @@ The response is an object with created which has the Commodity
        "startLatitude":0.123,
        "startLongitude":0.456,
        "endLatitude":0.789,
-       "endLongitude":0.101
+       "endLongitude":0.101,
+       "status":"Waiting",
        "param":4
      }
    }
@@ -220,7 +241,8 @@ An update is similar to a create except you need so specify the id of the row th
      "id":6,
      "value":{
        "endLatitude":1.2,
-       "endLongitude":66
+       "endLongitude":66,
+       "status":"DroppedOff"
      }
    }
 }
@@ -235,8 +257,9 @@ An update is similar to a create except you need so specify the id of the row th
       "startLatitude":0.123,
       "startLongitude":0.456,
        "endLatitude":1.2,
-       "endLongitude":66
-      "param":4
+       "endLongitude":66,
+       "status":"DroppedOff",
+       "param":4
      }
   }
 }
@@ -266,6 +289,7 @@ Like a vehicle, you delete the commodity by specifying its id
        "startLongitude":0.456,
        "endLatitude":1.2,
        "endLongitude":66,
+       "status":"Cancelled",
        "param":4
      }
    }
@@ -297,17 +321,19 @@ Clusters can read, created and deleted
         "id": 10,
         "parent":8,
         "vehicles":[
-            { "id": 1, "latitude":19, "longitude":77, "capacity":3 },
-            { "id": 2, "latitude":10, "longitude":22, "capacity":4 },
-            { "id": 3, "latitude":21, "longitude":31, "capacity":2 }
+            { "id": 1, "latitude":19, "longitude":77, "capacity":3, "status":"Offline" },
+            { "id": 2, "latitude":10, "longitude":22, "capacity":4, "status":"Offline" },
+            { "id": 3, "latitude":21, "longitude":31, "capacity":2  "status":"Offline" }
         ],
         "commodities":[
             { "id":6,                "param":4,
               "startLatitude":0.123, "startLongitude":0.456,
-              "endLatitude":1.2,     "endLongitude":66 },
+              "endLatitude":1.2,     "endLongitude":66,
+              "status":"Inactive" },
             { "id":8,              "param":3,
               "startLatitude":923, "startLongitude":5.756,
-              "endLatitude":77,    "endLongitude":606 }
+              "endLatitude":77,    "endLongitude":606,
+              "status":"Inactive" }
         ]
      }
   }
@@ -360,17 +386,19 @@ Deleting a cluster is similar to deleting a commodity or a vehicle
         "id": 10,
         "parent":8,
         "vehicles":[
-            { "id": 1, "latitude":19, "longitude":77, "capacity":3 },
-            { "id": 2, "latitude":10, "longitude":22, "capacity":4 },
-            { "id": 3, "latitude":21, "longitude":31, "capacity":2 }
+            { "id": 1, "latitude":19, "longitude":77, "capacity":3, "status":"Offline" },
+            { "id": 2, "latitude":10, "longitude":22, "capacity":4, "status":"Online" },
+            { "id": 3, "latitude":21, "longitude":31, "capacity":2, "status":"Offline" }
         ],
         "commodities":[
             { "id":6,                "param":4,
               "startLatitude":0.123, "startLongitude":0.456,
-              "endLatitude":1.2,     "endLongitude":66 },
+              "endLatitude":1.2,     "endLongitude":66,
+              "status":"Waiting" },
             { "id":8,              "param":3,
               "startLatitude":923, "startLongitude":5.756,
-              "endLatitude":77,    "endLongitude":606 }
+              "endLatitude":77,    "endLongitude":606,
+              "status":"DroppedOff" }
         ]
      }
   }
@@ -399,13 +427,13 @@ The route contains an array of actions which each have a position and a commodit
 {
   "routed":{
     "model":"Vehicle"
-    "value":{"id":78, "latitude":100, "longitude":-150, "capacity":3},
+    "value":{"id":78, "latitude":100, "longitude":-150, "capacity":3, "status":"Online"},
     "route":{
-      "Vehicle":{"id":78, "latitude":100, "longitude":-150, "capacity":3},
+      "Vehicle":{"id":78, "latitude":100, "longitude":-150, "capacity":3, "status":"Online"},
       "actions":[
         { "action":"start","latitude":100,"longitude":-150 },
         { "action":"pickup","latitude":20,"longitude":5,
-          "commodity":{ "id":20, "startLatitude":20, "startLongitude":5, "endLatitude":5, "endLongitude":12, "param":3},
+          "commodity":{ "id":20, "startLatitude":20, "startLongitude":5, "endLatitude":5, "endLongitude":12, "param":3, "status":"Waiting" },
         { "action":"pickup","latitude":12,"longitude":20,"commodity":{ "id":21, \\ other commodity fields } },
         { "action":"dropoff","latitude":2,"longitude":30,"commodityId":{ "id":21, \\ other commodity fields }  },
         { "action":"dropoff","latitude":5,"longitude":12,"commodityId":{ "id":20, \\ other commodity fields } }
