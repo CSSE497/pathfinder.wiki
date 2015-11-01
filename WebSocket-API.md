@@ -2,6 +2,7 @@
 
 ## Vehicle
 * id - the unique id for a vehicle, is an integer
+* clusterId - the id of the cluster containing the vehicle
 * latitude/longitude - floats indicating the gps position of the vehicle
 * capacity - an integer indicating the capacity of the vehicle
 * status - indicates the status of the vehicle
@@ -10,6 +11,7 @@
 
 ## Commodity
 * id - the unique id for the commodity
+* clusterId - the id of the cluster containing the commodity
 * startLatitude/startLongitude - floats indicating the position the commodity is being picked up from
 * endLatitude/endLongitude - floats indicating the position the commodity is to be dropped off at
 * param - indicates how much capacity the commodity consumes
