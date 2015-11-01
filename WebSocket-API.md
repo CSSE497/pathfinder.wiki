@@ -102,7 +102,7 @@ The response is an object with created which has the vehicle as the value
         "latitude":0.123,
         "longitude":0.456,
         "status":"Online",
-        "capacitor":4
+        "capacity":4
      }
    }
 }
@@ -135,7 +135,7 @@ An update is similar to a create except you need so specify the id of the row th
        "latitude":0.123,
        "longitude":0.456,
        "status":"Online",
-       "capacitor":4
+       "capacity":4
      }
   }
 }
@@ -510,7 +510,7 @@ Route subscriptions are similar to subscriptions except you receive the subscrib
 ```
 {
   "routeSubscribe":{
-    "model":"Vehicles",
+    "model":"Vehicle",
     "id":10
   }
 }
@@ -519,7 +519,7 @@ Route subscriptions are similar to subscriptions except you receive the subscrib
 ```
 {
   "routeSubscribed":{
-    "model":"Vehicles",
+    "model":"Vehicle",
     "id":10
   }
 }
