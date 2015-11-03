@@ -4,6 +4,15 @@ Minutes are not kept for daily stand-ups. They are only kept for significant tea
 
 Minutes were not taken for the first few meetings of the year. The first meeting with recorded minutes was on September 13.
 
+# November 3 - Client Meeting  
+* Landing page in progress
+* iOS SDK on Cocopods
+* JavaScript use callbacks
+* Status are up
+* Stick with x.x.x numbering conventions
+* Applied to LetsEncrypt beta program
+* Got a domain for Pathfinder
+
 # October 28 - Prof Meeting, 9:55am
 * We had a demo for Mike
 * iOS and JavaScript SDKs are about half done, maybe
