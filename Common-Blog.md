@@ -41,3 +41,6 @@ own and make sure that our code works. I also think that we need to fix up some 
 
 ### Oct 14 - 27
 * It looks like we are on track to creating a minimal viable product. I am worried about our lack of support for subclusters though. I feel like it is going to be harder to add support for the longer we push it off. I am also concerned about implementing authentication for the same reason. Also I think that we should try to have members who have not implimented the sdk's implement the sample apps to provide feedback - Dan
+
+### Oct 30 - Nov 7
+* The overall SCRUM process for our group has improved since the beginning of the quarter. We have been more efficient with the time and cut the amount of time for SCRUM meetings. The process has moved more to what has changed and less to what is blocking people, which has helped and more of the meeting is focused on how to improve the quality of Pathfinder.
