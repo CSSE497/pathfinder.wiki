@@ -4,6 +4,16 @@ Minutes are not kept for daily stand-ups. They are only kept for significant tea
 
 Minutes were not taken for the first few meetings of the year. The first meeting with recorded minutes was on September 13.
 
+# November 4 - Prof Meeting, 9:55am
+* Putting up Cocopods
+* Get some developers using it soon
+* Android SDK will be started next quarter
+* More polish, testing
+* Vehicles were changed to transports
+* SDKs are changing a lot at the moment
+ * Versions can be temporary rolled back easily
+* Bought domain name
+
 # November 3 - Client Meeting  
 * Landing page in progress
 * iOS SDK on Cocopods
