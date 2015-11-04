@@ -21,7 +21,8 @@ As requested by Dr. Chenoweth, we will keep a "common blog" where we document ho
 * So far we are starting to pick up the pace. Using the Play framework is definitely the most difficult part of the project. -David
 * Some thing we need to work is asking our client more questions earlier. He has been very helpful when we ask questions clarifying parts of the project. But when we don't ask questions about a certain part we let it sit there not working on it. -David
 * Using Google Hangouts with our client has been very helpful. The Hangouts seem to be very productive overall. -David
-* I think the client meetings have gone very well overall. However, I think we could step it up in terms of communications outside the meeting. We have gotten blocked a few times, waiting for a client meeting to occur. -Adam
+* I think the client meetings have gone very well overall. However, I think we could step it up in terms of communications outside the meeting. We have gotten blocked a few times, waiting build in time in our sprints to use them appropriately. - Carter
+Travis CI has really helped keep the project tested when we integrate. We have found quite a few bugs during integration that didn't occur before. Also, it helps to have a clean slate every time to know that new people can compile the code if nee for a client meeting to occur. -Adam
 
 ### Sept 24 - 30
 * Using mostly GitHub is definitely better than Junior Project's like five website approach. I do like that we have the ability to have a Trello like board integrated into GitHub. I believe that last year may have went better if we had a repository of all the links, like Moodle. Everything was scattered around the internet with no single place to remind us where everything was. We would forget simple things just because they weren't very visible. Having everything in either GitHub or linked on GitHub has really made it much easier to find things. -David
@@ -44,3 +45,4 @@ own and make sure that our code works. I also think that we need to fix up some 
 
 ### Oct 30 - Nov 7
 * The overall SCRUM process for our group has improved since the beginning of the quarter. We have been more efficient with the time and cut the amount of time for SCRUM meetings. The process has moved more to what has changed and less to what is blocking people, which has helped and more of the meeting is focused on how to improve the quality of Pathfinder.
+* I think our process has gotten a little looser. We are spending less time planning and more time executing. I think it is happening because we are getting better at planning and taking responsibility for our work, so we don't need the overhead of the formal process as much any more. Furthermore, we've all been under a lot of stress recently but I think it has helped spark us to get to the level of a minimum viable product. --Adam
