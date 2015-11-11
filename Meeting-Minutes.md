@@ -4,6 +4,9 @@ Minutes are not kept for daily stand-ups. They are only kept for significant tea
 
 Minutes were not taken for the first few meetings of the year. The first meeting with recorded minutes was on September 13.
 
+# November 11 - Prof Meeting, 9:55am
+* Showing Chimney Swap
+
 # November 4 - Prof Meeting, 9:55am
 * Putting up Cocopods
 * Get some developers using it soon
