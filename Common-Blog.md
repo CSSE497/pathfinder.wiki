@@ -46,3 +46,6 @@ own and make sure that our code works. I also think that we need to fix up some 
 ### Oct 30 - Nov 7
 * The overall SCRUM process for our group has improved since the beginning of the quarter. We have been more efficient with the time and cut the amount of time for SCRUM meetings. The process has moved more to what has changed and less to what is blocking people, which has helped and more of the meeting is focused on how to improve the quality of Pathfinder.
 * I think our process has gotten a little looser. We are spending less time planning and more time executing. I think it is happening because we are getting better at planning and taking responsibility for our work, so we don't need the overhead of the formal process as much any more. Furthermore, we've all been under a lot of stress recently but I think it has helped spark us to get to the level of a minimum viable product. --Adam
+
+### Nov 8 - Nov 11
+* Our meetings have become much less planning based and much more implementation based. I think this is good, it shows that we all have a consistent plan in our head for the project and it is modular enough that we can each work on separate parts independently. However, I worry that we may be deviating from the core idea of the product because of this and are spending too much time focused on auxiliary tasks. --Adam
