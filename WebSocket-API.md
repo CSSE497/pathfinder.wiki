@@ -457,6 +457,49 @@ The route contains an array of actions which each have a position and a commodit
   }
 }
 ```
+### Routed message for a cluster
+```
+{
+  "routed":{
+    "model":"Cluster"
+    "value":{
+      "id":2,
+      "vehicles":[
+        {"id":78,"latitude":100, "longitude":-150, "metadata":{"capacity":3}, "status":"Online"},
+        {"id":10,"latitude":90, "longitude":-160, "metadata":{"capacity":2}, "status":"Online"}
+      ],
+      "commodities":[
+        { "id":20, "startLatitude":20, "startLongitude":5, "endLatitude":5, "endLongitude":12, "metadata":{"param":3}, "status":"Waiting" },
+        { "id":21, ... },
+        { "id":30, ... }
+      ],
+      "subClusters":[
+        { "id:30, "vehicles":[], "commodities":[], "subClusters":[] }
+      ]
+    },  
+    "route":[
+      {
+        "Vehicle":{"id":78, "latitude":100, "longitude":-150, "metadata":{"capacity":3}, "status":"Online"},
+        "actions":[
+          { "action":"start","latitude":100,"longitude":-150 },
+          { "action":"pickup","latitude":20,"longitude":5,
+            "commodity":{ "id":20, "startLatitude":20, "startLongitude":5, "endLatitude":5, "endLongitude":12, "metadata":{"param":3}, "status":"Waiting" },
+          { "action":"pickup","latitude":12,"longitude":20,"commodity":{ "id":21, /* other commodity fields */} },
+          { "action":"dropoff","latitude":2,"longitude":30,"commodity":{ "id":21, /* other commodity fields */} },
+          { "action":"dropoff","latitude":5,"longitude":12,"commodity":{ "id":20, /* other commodity fields */} }
+        ]
+      },{
+        "vehicle":{"id":10,"latitude":90, "longitude":-160, "metadata":{"capacity":2}, "status":"Online"},
+        "actions":[
+          { "action":"start", "latitude":90, "longitude":-160, "commodity":{ "id":30, ... }},
+          { "action":"pickup", "latitude":89, "longitude":-150, "commodity":{ "id":12, ... }}
+        ]
+      }
+    ]
+  }
+}
+```
+
 # Subscriptions
 You may want to subscribe to clusters or to models so that you are notified of relevant changes. This can be done through subscriptions. When subscribing to a model, you receive Updated messages for whenever it is changed, or a Deleted message when it is deleted. You can also subscribe to clusters to receive notifications on the vehicles or commodities in it
 
