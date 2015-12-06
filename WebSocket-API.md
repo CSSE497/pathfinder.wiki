@@ -4,7 +4,7 @@
 * id - the unique id for a vehicle, is an integer
 * clusterId - the id of the cluster containing the vehicle
 * latitude/longitude - floats indicating the gps position of the vehicle
-* capacity - an integer indicating the capacity of the vehicle
+* metadata - a json object used to store information
 * status - indicates the status of the vehicle
   * "Offline" - vehicle is not being routed, is the default status
   * "Online" - vehicle can be routed
@@ -14,7 +14,7 @@
 * clusterId - the id of the cluster containing the commodity
 * startLatitude/startLongitude - floats indicating the position the commodity is being picked up from
 * endLatitude/endLongitude - floats indicating the position the commodity is to be dropped off at
-* param - indicates how much capacity the commodity consumes
+* metadata - a json object used to store information
 * status - indicates the status of the commodity
   * Inactive - commodity is to be ignored by the router, is the default status
   * Waiting - commodity is waiting for a vehicle, it should be routed
@@ -68,7 +68,7 @@ The response has a model object that contains the vehicle as the value
         "longitude":2,
         "latitude":7,
         "status":"Online",
-        "capacity":6
+        "metadata":{"capacity":6}
       }
     }
 }
@@ -84,7 +84,7 @@ A new vehicle requires a latitude, longitude, capacity, and clusterId
     "value":{
       "latitude":0.123,
       "longitude":0.456,
-      "capacity":4,
+      "metadata":{"capacity":4},
       "status":"Online",
       "clusterId":3
     }
@@ -102,7 +102,7 @@ The response is an object with created which has the vehicle as the value
         "latitude":0.123,
         "longitude":0.456,
         "status":"Online",
-        "capacity":4
+        "metadata":{"capacity":4}
      }
    }
 }
@@ -120,7 +120,8 @@ An update is similar to a create except you need so specify the id of the row th
      "id":6,
      "value":{
        "latitude":1.2,
-       "longitude":66
+       "longitude":66,
+       "metadata":{"capacity":10,"email":"myemail@gmail.com"}
      }
    }
 }
@@ -135,7 +136,7 @@ An update is similar to a create except you need so specify the id of the row th
        "latitude":0.123,
        "longitude":0.456,
        "status":"Online",
-       "capacity":4
+       "metadata":{"capacity":10,"email":"myemail@gmail.com"}
      }
   }
 }
@@ -162,7 +163,7 @@ An update is similar to a create except you need so specify the id of the row th
        "latitude":40,
        "longitude":30,
        "status":"Offline",
-       "capacity": 10
+       "metadata":{"capacity":11}
      }
    }
 }
@@ -196,7 +197,7 @@ The response has a model object that contains the commodity
         "longitude":2,
         "latitude":7,
         "status":"PickedUp",
-        "capacity":6
+        "metadata":{"param":6}
       }
     }
 }
@@ -214,7 +215,7 @@ A new commodity requires a startLatitude, startLongitude, endLatitude, endLongit
       "startLongitude":0.456,
       "endLatitude":0.789,
       "endLongitude":0.101
-      "param":4,
+      "metadata":{"param":4},
       "status":"Waiting",
       "clusterId":5
     }
@@ -234,7 +235,7 @@ The response is an object with created which has the Commodity
        "endLatitude":0.789,
        "endLongitude":0.101,
        "status":"Waiting",
-       "param":4
+       "metadata":{"param":4}
      }
    }
 }
@@ -270,7 +271,7 @@ An update is similar to a create except you need so specify the id of the row th
        "endLatitude":1.2,
        "endLongitude":66,
        "status":"DroppedOff",
-       "param":4
+       "metadata":{"param":4}
      }
   }
 }
@@ -301,7 +302,7 @@ Like a vehicle, you delete the commodity by specifying its id
        "endLatitude":1.2,
        "endLongitude":66,
        "status":"Cancelled",
-       "param":4
+       "metadata":{"param":4}
      }
    }
 }
@@ -332,20 +333,21 @@ Clusters can read, created and deleted
         "id": 10,
         "parent":8,
         "vehicles":[
-            { "id": 1, "latitude":19, "longitude":77, "capacity":3, "status":"Offline" },
-            { "id": 2, "latitude":10, "longitude":22, "capacity":4, "status":"Offline" },
-            { "id": 3, "latitude":21, "longitude":31, "capacity":2  "status":"Offline" }
+            { "id": 1, "latitude":19, "longitude":77, "metadata":{"capacity":3}, "status":"Offline" },
+            { "id": 2, "latitude":10, "longitude":22, "metadata":{"capacity":4}, "status":"Offline" },
+            { "id": 3, "latitude":21, "longitude":31, "metadata":{"capacity":2}, "status":"Offline" }
         ],
         "commodities":[
-            { "id":6,                "param":4,
+            { "id":6,                "metadata":{"param":4},
               "startLatitude":0.123, "startLongitude":0.456,
               "endLatitude":1.2,     "endLongitude":66,
               "status":"Inactive" },
-            { "id":8,              "param":3,
+            { "id":8,              "metadata":{"param":3},
               "startLatitude":923, "startLongitude":5.756,
               "endLatitude":77,    "endLongitude":606,
               "status":"Inactive" }
-        ]
+        ],
+        "subClusters":[]
      }
   }
 }
@@ -371,7 +373,8 @@ clusters can be created from an empty object
      "value":{
        "id":10,
        "commodities":[],
-       "vehicles":[]
+       "vehicles":[],
+       "subClusters":[]
      }
   }
 }
@@ -397,20 +400,21 @@ Deleting a cluster is similar to deleting a commodity or a vehicle
         "id": 10,
         "parent":8,
         "vehicles":[
-            { "id": 1, "latitude":19, "longitude":77, "capacity":3, "status":"Offline" },
-            { "id": 2, "latitude":10, "longitude":22, "capacity":4, "status":"Online" },
-            { "id": 3, "latitude":21, "longitude":31, "capacity":2, "status":"Offline" }
+            { "id": 1, "latitude":19, "longitude":77, "metadata":{"capacity":3}, "status":"Offline" },
+            { "id": 2, "latitude":10, "longitude":22, "metadata":{"capacity":4}, "status":"Online" },
+            { "id": 3, "latitude":21, "longitude":31, "metadata":{"capacity":2}, "status":"Offline" }
         ],
         "commodities":[
-            { "id":6,                "param":4,
+            { "id":6,                "metadata":{"param":4},
               "startLatitude":0.123, "startLongitude":0.456,
               "endLatitude":1.2,     "endLongitude":66,
               "status":"Waiting" },
-            { "id":8,              "param":3,
+            { "id":8,              "metadata":{"param":3},
               "startLatitude":923, "startLongitude":5.756,
               "endLatitude":77,    "endLongitude":606,
               "status":"DroppedOff" }
-        ]
+        ],
+        "subclusters":[]
      }
   }
 }
@@ -438,16 +442,16 @@ The route contains an array of actions which each have a position and a commodit
 {
   "routed":{
     "model":"Vehicle"
-    "value":{"id":78, "latitude":100, "longitude":-150, "capacity":3, "status":"Online"},
+    "value":{"id":78, "latitude":100, "longitude":-150, "metadata":{capacity":3}, "status":"Online"},
     "route":{
-      "Vehicle":{"id":78, "latitude":100, "longitude":-150, "capacity":3, "status":"Online"},
+      "Vehicle":{"id":78, "latitude":100, "longitude":-150, "metadata":{"capacity":3}, "status":"Online"},
       "actions":[
         { "action":"start","latitude":100,"longitude":-150 },
         { "action":"pickup","latitude":20,"longitude":5,
-          "commodity":{ "id":20, "startLatitude":20, "startLongitude":5, "endLatitude":5, "endLongitude":12, "param":3, "status":"Waiting" },
+          "commodity":{ "id":20, "startLatitude":20, "startLongitude":5, "endLatitude":5, "endLongitude":12, "metadata":{"param":3}, "status":"Waiting" },
         { "action":"pickup","latitude":12,"longitude":20,"commodity":{ "id":21, \\ other commodity fields } },
-        { "action":"dropoff","latitude":2,"longitude":30,"commodityId":{ "id":21, \\ other commodity fields }  },
-        { "action":"dropoff","latitude":5,"longitude":12,"commodityId":{ "id":20, \\ other commodity fields } }
+        { "action":"dropoff","latitude":2,"longitude":30,"commodity":{ "id":21, \\ other commodity fields }  },
+        { "action":"dropoff","latitude":5,"longitude":12,"commodity":{ "id":20, \\ other commodity fields } }
       ]
     }
   }
