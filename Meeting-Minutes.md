@@ -4,6 +4,14 @@ Minutes are not kept for daily stand-ups. They are only kept for significant tea
 
 Minutes were not taken for the first few meetings of the year. The first meeting with recorded minutes was on September 13.
 
+# December 8 - Prof Meeting, 12:45 pm
+* Mike meeting last week
+* Getting Julia started
+* Linear programming, Sudoku with Julia example
+* Turning Sudoku into a web service
+* Routing linear programming problem
+* Google maps matrix request
+
 # November 11 - Prof Meeting, 9:55am
 * Showing Chimney Swap
 
