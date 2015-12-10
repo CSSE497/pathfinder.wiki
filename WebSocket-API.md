@@ -379,6 +379,20 @@ clusters can be created from an empty object
   }
 }
 ```
+## Creating a sub cluster
+
+A sub cluster is created by specifying the parent id
+
+### Request
+```
+{
+  "create": {
+    "model":"Cluster",
+    "value":{ "parentId":2 }
+  }
+}
+```
+
 ## deleting a cluster
 Deleting a cluster is similar to deleting a commodity or a vehicle
 
