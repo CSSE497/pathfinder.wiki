@@ -568,7 +568,7 @@ The route contains an array of actions which each have a position and a commodit
 You may want to subscribe to clusters or to models so that you are notified of relevant changes. This can be done through subscriptions. When subscribing to a model, you receive Updated messages for whenever it is changed, or a Deleted message when it is deleted. You can also subscribe to clusters to receive notifications on the transports or commodities in it
 
 ## Cluster Level Subscription
-Here is how to get notifications for whenever a commodity is changed in a cluster, you can do the same for commodities too.
+Here is how to get notifications for whenever a commodity or transport is created, updated, or deleted in a cluster.
 
 ### Request
 ```
