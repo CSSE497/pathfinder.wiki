@@ -403,7 +403,7 @@ clusters can be created from an empty object
 }
 ```
 
-## Creating a sub cluster
+## Creating a subcluster
 
 A sub cluster is created by specifying the parent cluster's path plus a cluster name 
 
@@ -419,7 +419,7 @@ A sub cluster is created by specifying the parent cluster's path plus a cluster 
 }
 ```
 
-## deleting a cluster
+## Deleting a cluster
 Deleting a cluster is similar to deleting a commodity or a transport
 
 ### Request
@@ -455,41 +455,55 @@ Deleting a cluster is similar to deleting a commodity or a transport
   }
 }
 ```
+
+## Error Commodity
+
+If you create a message that will cause an error on Pathfinder-server, it will send a response in the form
+```
+{
+  "type":"error",
+  "path":"/default/myCluster",
+  "model":"Cluster",
+  "value": {
+    "reason":"Model with that path already exists"
+  }
+}
+```
+
 # Routes
 
-The user can obtain a route for any vehicle or commodity
+The user can obtain a route for any transport or commodity
 
 ## Get a route
 
-The route request requires the model type and its id
+The route request requires the model type and its path
 
 ### Request
 ```
 {
-  "route":{
-    "model":"Vehicle"
-    "id":78
-  }
+  "type":"route",
+  "path":"/default/cluster1/t1"
+  "model":"Transport"
 }
 ```
 ### Response
 The route contains an array of actions which each have a position and a commodity, note that if a Route request is made for a cluster, the route value is an array of all the routes in the cluster.
 ```
 {
-  "routed":{
-    "model":"Vehicle"
-    "value":{"id":78, "latitude":100, "longitude":-150, "metadata":{capacity":3}, "status":"Online"},
-    "route":{
-      "Vehicle":{"id":78, "latitude":100, "longitude":-150, "metadata":{"capacity":3}, "status":"Online"},
-      "actions":[
-        { "action":"start","latitude":100,"longitude":-150 },
-        { "action":"pickup","latitude":20,"longitude":5,
-          "commodity":{ "id":20, "startLatitude":20, "startLongitude":5, "endLatitude":5, "endLongitude":12, "metadata":{"param":3}, "status":"Waiting" },
-        { "action":"pickup","latitude":12,"longitude":20,"commodity":{ "id":21, \\ other commodity fields } },
-        { "action":"dropoff","latitude":2,"longitude":30,"commodity":{ "id":21, \\ other commodity fields }  },
-        { "action":"dropoff","latitude":5,"longitude":12,"commodity":{ "id":20, \\ other commodity fields } }
-      ]
-    }
+  "type":"routed",
+  "path":"/default/c1/t1"
+  "model":"Transport"
+  "value":{"path":"/default/c1/t1", "latitude":100, "longitude":-150, "metadata":{capacity":3}, "status":"Online"},
+  "route":{
+    "model":{"path":"/default/c1/t1", "model":"Transport", "latitude":100, "longitude":-150, "metadata":{"capacity":3}, "status":"Online"},
+    "actions":[
+      {"action":"start","latitude":100,"longitude":-150},
+      {"action":"pickup","latitude":20,"longitude":5,
+        "model":{"path":"/default/clus/com1", "model":"Commodity", "startLatitude":20, "startLongitude":5, "endLatitude":5, "endLongitude":12, "metadata":{"param":3}, "status":"Waiting"},
+      {"action":"pickup","latitude":12,"longitude":20,"model":{"path":"/default/clus/com2", \\ other commodity fields }},
+      {"action":"dropoff","latitude":2,"longitude":30,"model":{"path":"/default/clus/com2", \\ other commodity fields }},
+      {"action":"dropoff","latitude":5,"longitude":12,"model":{"path":"/default/clus/com1", \\ other commodity fields }}
+    ]
   }
 }
 ```
