@@ -2,6 +2,7 @@
 
 ## Transport
 * path - the unique id for a transport, is a string
+* model - always "Transport"
 * latitude/longitude - floats indicating the gps position of the transport
 * metadata - a json object used to store information
 * status - indicates the status of the transport
@@ -10,6 +11,7 @@
 
 ## Commodity
 * path - the unique id for the commodity
+* model - always "Commodity"
 * startLatitude/startLongitude - floats indicating the position the commodity is being picked up from
 * endLatitude/endLongitude - floats indicating the position the commodity is to be dropped off at
 * metadata - a json object used to store information
