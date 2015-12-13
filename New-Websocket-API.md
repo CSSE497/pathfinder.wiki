@@ -64,6 +64,7 @@ The response has a model object that contains the transport as the value
   "model":"Transport",
   "value":{
     "path":"/default/child/transport1",
+    "model":"Transport",
     "longitude":2.9,
     "latitude":7.2,
     "status":"Online",
@@ -82,6 +83,7 @@ A new transport requires a path, latitude, longitude, status, and metadata
   "model":"Transport",
   "value":{
     "path":"/default/child/transport1",
+    "model":"Transport",
     "latitude":0.123,
     "longitude":0.456,
     "metadata":{"capacity":4},
@@ -98,6 +100,7 @@ The response is an object with created which has the transport as the value
   "model":"Transport",
   "value":{
     "path":"/default/child/transport1",
+    "model":"Transport",
     "latitude":0.123,
     "longitude":0.456,
     "status":"Online",
@@ -131,6 +134,7 @@ An update is similar to a create except you need so specify the path of the row 
   "model":"Transport",
   "value":{
     "path":"/default/child/anotherTransport",
+    "model":"Transport",
     "latitude":1.2,
     "longitude":66,
     "status":"Online",
@@ -157,6 +161,7 @@ An update is similar to a create except you need so specify the path of the row 
   "model":"Transport",
   "value":{
     "path":"/default/child/transport1",
+    "model":"Transport",
     "latitude":40,
     "longitude":30,
     "status":"Offline",
@@ -202,6 +207,7 @@ The response has a model object that contains the commodity
   "model":"Commodity",
   "value":{
     "path":"/default/myCluster/milk",
+    "model":"Commodity",
     "startLongitude":2.9,
     "startLatitude":7.4,
     "endLongitude":3.2,
@@ -222,6 +228,7 @@ A new commodity requires a startLatitude, startLongitude, endLatitude, endLongit
   "model":"Commodity",
   "value":{
     "path":"/default/cluster932/pizza",
+    "model":"Commodity",
     "startLatitude":0.123,
     "startLongitude":0.456,
     "endLatitude":0.789,
@@ -240,6 +247,7 @@ The response is an object with created which has the Commodity
   "model":"Commodity",
   "value":{
     "path":"/default/cluster932/pizza",
+    "model":"Commodity",
     "startLatitude":0.123,
     "startLongitude":0.456,
     "endLatitude":0.789,
@@ -275,6 +283,7 @@ An update is similar to a create except you need so specify the path of the row 
   "model":"Commodity",
   "value":{
     "path":"/default/clus/turkey",
+    "model":"Commodity",
     "startLatitude":0.123,
     "startLongitude":0.456,
     "endLatitude":1.2,
@@ -293,7 +302,7 @@ Like a transport, you delete the commodity by specifying its path
 {
   "type":"delete",
   "path":"/default/myPizzaPlace/pizza329",
-  "model":"Commodity",
+  "model":"Commodity"
 }
 ```
 
@@ -305,6 +314,7 @@ Like a transport, you delete the commodity by specifying its path
   "model":"Commodity",
   "value":{
     "path":"/default/myPizzaPlace/pizza329",
+    "model":"Commodity",
     "startLatitude":0.123,
     "startLongitude":0.456,
     "endLatitude":1.2,
@@ -335,7 +345,7 @@ Clusters can read, created and deleted
 
 ## Reading a cluster
 
-When reading a cluster you will receive all of the cluster's fields. Note, you will only receive one level of subclusters.
+When reading a cluster you will receive all of the cluster's fields. Note, you will receive all levels of subclusters.
 
 ### Request
 
@@ -355,16 +365,16 @@ When reading a cluster you will receive all of the cluster's fields. Note, you w
   "value":{
     "path":"/default/myCluster",
     "transports":[
-      {"path":"/default/myCluster/t1", "latitude":19, "longitude":77, "metadata":{"capacity":3}, "status":"Offline"},
-      {"path":"/default/myCluster/t2", "latitude":10, "longitude":22, "metadata":{"capacity":4}, "status":"Offline"},
-      {"path":"/default/myCluster/t2", "latitude":21, "longitude":31, "metadata":{"capacity":2}, "status":"Offline"}
+      {"path":"/default/myCluster/t1", "model":"Transport", "latitude":19, "longitude":77, "metadata":{"capacity":3}, "status":"Offline"},
+      {"path":"/default/myCluster/t2", "model":"Transport", "latitude":10, "longitude":22, "metadata":{"capacity":4}, "status":"Offline"},
+      {"path":"/default/myCluster/t2", "model":"Transport", "latitude":21, "longitude":31, "metadata":{"capacity":2}, "status":"Offline"}
     ],
     "commodities":[
-    {"path":"/default/myCluster/c1", "metadata":{"param":4},
+    {"path":"/default/myCluster/c1", "model":"Commodity", "metadata":{"param":4},
       "startLatitude":0.123, "startLongitude":0.456,
       "endLatitude":1.2, "endLongitude":66,
       "status":"Inactive"},
-    {"path":"/default/myCluster/c1","metadata":{"param":3},
+    {"path":"/default/myCluster/c1", "model":"Commodity", "metadata":{"param":3},
       "startLatitude":923, "startLongitude":5.756,
       "endLatitude":77, "endLongitude":606,
       "status":"Inactive" }
@@ -384,7 +394,8 @@ clusters can be created from an empty object
   "path":"/default/clusterName",
   "model":"Cluster",
   "value":{
-    "path":"/default/clusterName"
+    "path":"/default/clusterName",
+    "model":"Cluster"
   }
 }
 ```
@@ -396,6 +407,7 @@ clusters can be created from an empty object
   "model":"Cluster"
   "value":{
     "path":"/default/clusterName",
+    "model":"Cluster",
     "commodities":[],
     "vehicles":[],
     "subClusters":[]
@@ -414,7 +426,8 @@ A sub cluster is created by specifying the parent cluster's path plus a cluster 
   "path":"/default/parentCluster/mySubclusterName",
   "model":"Cluster",
   "value":{
-    "path":"/default/parentCluster/mySubclusterName"
+    "path":"/default/parentCluster/mySubclusterName",
+    "model":"Cluster"
   }
 }
 ```
@@ -437,16 +450,16 @@ Deleting a cluster is similar to deleting a commodity or a transport
   "model":"Cluster",
   "value":{
     "transports":[
-      {"path":"/default/myCluster/t1", "latitude":19, "longitude":77, "metadata":{"capacity":3}, "status":"Offline"},
-      {"path":"/default/myCluster/t2", "latitude":10, "longitude":22, "metadata":{"capacity":4}, "status":"Online"},
-      {"path":"/default/myCluster/t3","latitude":21, "longitude":31, "metadata":{"capacity":2}, "status":"Offline"}
+      {"path":"/default/myCluster/t1", "model":"Transport", "latitude":19, "longitude":77, "metadata":{"capacity":3}, "status":"Offline"},
+      {"path":"/default/myCluster/t2", "model":"Transport", "latitude":10, "longitude":22, "metadata":{"capacity":4}, "status":"Online"},
+      {"path":"/default/myCluster/t3", "model":"Transport", "latitude":21, "longitude":31, "metadata":{"capacity":2}, "status":"Offline"}
     ],
     "commodities":[
-      {"path":"/default/myCluster/c1",, "metadata":{"param":4},
+      {"path":"/default/myCluster/c1", "model":"Commodity", "metadata":{"param":4},
         "startLatitude":0.123, "startLongitude":0.456,
         "endLatitude":1.2, "endLongitude":66,
         "status":"Waiting"},
-      {"path":"/default/myCluster/c2", "metadata":{"param":3},
+      {"path":"/default/myCluster/c2", "model":"Commodity", "metadata":{"param":3},
         "startLatitude":923, "startLongitude":5.756,
         "endLatitude":77, "endLongitude":606,
         "status":"DroppedOff"}
@@ -493,13 +506,12 @@ The route contains an array of actions which each have a position and a commodit
   "type":"routed",
   "path":"/default/c1/t1"
   "model":"Transport"
-  "value":{"path":"/default/c1/t1", "latitude":100, "longitude":-150, "metadata":{capacity":3}, "status":"Online"},
+  "value":{"path":"/default/c1/t1", "model":"Transport", "latitude":100, "longitude":-150, "metadata":{capacity":3}, "status":"Online"},
   "route":{
     "model":{"path":"/default/c1/t1", "model":"Transport", "latitude":100, "longitude":-150, "metadata":{"capacity":3}, "status":"Online"},
     "actions":[
-      {"action":"start","latitude":100,"longitude":-150},
-      {"action":"pickup","latitude":20,"longitude":5,
-        "model":{"path":"/default/clus/com1", "model":"Commodity", "startLatitude":20, "startLongitude":5, "endLatitude":5, "endLongitude":12, "metadata":{"param":3}, "status":"Waiting"},
+      {"action":"start","latitude":100,"longitude":-150,"model":{"path":"/default/c1/t1", "model":"Transport", "latitude":100, "longitude":-150, "metadata":{"capacity":3}, "status":"Online"}},
+      {"action":"pickup","latitude":20,"longitude":5,"model":{"path":"/default/clus/com1", "model":"Commodity", "startLatitude":20, "startLongitude":5, "endLatitude":5, "endLongitude":12, "metadata":{"param":3}, "status":"Waiting"},
       {"action":"pickup","latitude":12,"longitude":20,"model":{"path":"/default/clus/com2", \\ other commodity fields }},
       {"action":"dropoff","latitude":2,"longitude":30,"model":{"path":"/default/clus/com2", \\ other commodity fields }},
       {"action":"dropoff","latitude":5,"longitude":12,"model":{"path":"/default/clus/com1", \\ other commodity fields }}
@@ -510,133 +522,108 @@ The route contains an array of actions which each have a position and a commodit
 ### Routed message for a cluster
 ```
 {
-  "routed":{
-    "model":"Cluster"
-    "value":{
-      "id":2,
-      "vehicles":[
-        {"id":78,"latitude":100, "longitude":-150, "metadata":{"capacity":3}, "status":"Online"},
-        {"id":10,"latitude":90, "longitude":-160, "metadata":{"capacity":2}, "status":"Online"}
-      ],
-      "commodities":[
-        { "id":20, "startLatitude":20, "startLongitude":5, "endLatitude":5, "endLongitude":12, "metadata":{"param":3}, "status":"Waiting" },
-        { "id":21, ... },
-        { "id":30, ... }
-      ],
-      "subClusters":[
-        { "id:30, "vehicles":[], "commodities":[], "subClusters":[] }
-      ]
-    },  
-    "route":[
-      {
-        "Vehicle":{"id":78, "latitude":100, "longitude":-150, "metadata":{"capacity":3}, "status":"Online"},
-        "actions":[
-          { "action":"start","latitude":100,"longitude":-150 },
-          { "action":"pickup","latitude":20,"longitude":5,
-            "commodity":{ "id":20, "startLatitude":20, "startLongitude":5, "endLatitude":5, "endLongitude":12, "metadata":{"param":3}, "status":"Waiting" },
-          { "action":"pickup","latitude":12,"longitude":20,"commodity":{ "id":21, /* other commodity fields */} },
-          { "action":"dropoff","latitude":2,"longitude":30,"commodity":{ "id":21, /* other commodity fields */} },
-          { "action":"dropoff","latitude":5,"longitude":12,"commodity":{ "id":20, /* other commodity fields */} }
-        ]
-      },{
-        "vehicle":{"id":10,"latitude":90, "longitude":-160, "metadata":{"capacity":2}, "status":"Online"},
-        "actions":[
-          { "action":"start", "latitude":90, "longitude":-160, "commodity":{ "id":30, ... }},
-          { "action":"pickup", "latitude":89, "longitude":-150, "commodity":{ "id":12, ... }}
-        ]
-      }
+  "type":"routed",
+  "path":"/default/cluster1",
+  "model":"Cluster"
+  "value":{
+    "path":"/default/cluster1",
+    "transports":[
+      {"path":"/default/cluster1/t1", "model":"Transport", "latitude":100, "longitude":-150, "metadata":{"capacity":3}, "status":"Online"},
+      {"path":"/default/cluster1/t2", "model":"Transport", "latitude":90, "longitude":-160, "metadata":{"capacity":2}, "status":"Online"}
+    ],
+    "commodities":[
+      {"path":"/default/cluster1/com1", "model":"Commodity", "startLatitude":20, "startLongitude":5, "endLatitude":5, "endLongitude":12, "metadata":{"param":3}, "status":"Waiting"},
+      {"path":"/default/cluster1/com2", ... },
+      {"path":"/default/cluster1/com3", ... }
+    ],
+    "subClusters":[
+      {"path":"/default/cluster1/mySubcluster", "model":"Cluster", "vehicles":[], "commodities":[], "subClusters":[] }
     ]
-  }
+  },  
+  "route":[
+    {
+      "model":{"path":"/default/cluster/t1", "model":"Transport", "latitude":100, "longitude":-150, "metadata":{"capacity":3}, "status":"Online"},
+      "actions":[
+        {"action":"start","latitude":100,"longitude":-150,"model":{"path":"/default/cluster/t1", "model":"Transport", "latitude":100, "longitude":-150, "metadata":{"capacity":3}, "status":"Online"}},
+        {"action":"pickup","latitude":20,"longitude":5,
+          "model":{"path":"/default/cluster1/com1", "model":"Commodity", "startLatitude":20, "startLongitude":5, "endLatitude":5, "endLongitude":12, "metadata":{"param":3}, "status":"Waiting" },
+        { "action":"pickup","latitude":12,"longitude":20,"model":{"path":"/default/cluster1/com2", /* other commodity fields */} },
+        { "action":"dropoff","latitude":2,"longitude":30,"model":{"path":"/default/cluster1/com2", /* other commodity fields */} },
+        { "action":"dropoff","latitude":5,"longitude":12,"model":{"path":"/default/cluster1/com1", /* other commodity fields */} }
+      ]
+    },
+    {
+      "model":{"path":"/default/cluster1/t2","model":"Transport","latitude":90, "longitude":-160, "metadata":{"capacity":2}, "status":"Online"},
+      "actions":[
+        /* Actions for "/default/cluster1/t2" */
+      ]
+    }
+  ]
 }
 ```
 
 # Subscriptions
-You may want to subscribe to clusters or to models so that you are notified of relevant changes. This can be done through subscriptions. When subscribing to a model, you receive Updated messages for whenever it is changed, or a Deleted message when it is deleted. You can also subscribe to clusters to receive notifications on the vehicles or commodities in it
+You may want to subscribe to clusters or to models so that you are notified of relevant changes. This can be done through subscriptions. When subscribing to a model, you receive Updated messages for whenever it is changed, or a Deleted message when it is deleted. You can also subscribe to clusters to receive notifications on the transports or commodities in it
 
 ## Cluster Level Subscription
-Here is how to get notifications for whenever a vehicle is changed in a cluster, you can do the same for commodities too.
+Here is how to get notifications for whenever a commodity is changed in a cluster, you can do the same for commodities too.
 
 ### Request
 ```
 {
-  "subscribe":{
-    "model":"Vehicle",
-    "clusterId":10
-  }
+  "type":"subscribe",
+  "path":"/default/clusterName",
+  "model":"Cluster",
 }
 ```
 
 ### Response
 ```
 {
-  "Subscribed":{
-    "model":"Vehicle",
-    "clusterId":10
-  }
+  "type":"subscribed",
+  "path":"/default/clusterName",
+  "model":"Cluster"
 }
 ```
-You now will receive either a Created, Updated or Deleted message whenever a vehicle is created, updated, or deleted in the cluster
+You now will receive either a Created, Updated or Deleted message whenever a transport or a commodity is created, updated, or deleted in the cluster
 
 ## Model Level Subscriptions
-Sometimes you may want to subscribe to a specific vehicle or commodity, such as if you want to receive a vehicle's position in real time. A model level subscription request is similar to a cluster level subscription request.
+Sometimes you may want to subscribe to a specific transport or commodity, such as if you want to receive a transport's position in real time. A model level subscription request is similar to a cluster level subscription request.
 
 ### Request
 ```
 {
-  "subscribe":{
-    "model":"Vehicle",
-    "id":6
-  }
+  "type":"subscribe",
+  "path":"/default/clusterName/t1",
+  "model":"Transport"
 }
 ```
 ### Response
 ```
 {
-  "subscribed":{
-    "model":"Vehicle",
-    "id":6
-  }
+  "type":"subscribed",
+  "path":"/default/clusterName/t1",
+  "model":"Transport"
 }
 ```
-You now will receive Update messages whenever the vehicle is modified
+You now will receive Update messages whenever the transport is modified
 
 # Route Subscriptions
-Route subscriptions are similar to subscriptions except you receive the subscribed route whenever it changes. You can subscribe to the routes for vehicles, commodities, and clusters. After subscribing, the socket will receive Routed messages whenever the subscribed route changes. Note that after subscribing, the socket is immediately sent the most up to date route even if it has not changed since subscribing.
+Route subscriptions are similar to subscriptions except you receive the subscribed route whenever it changes. You can subscribe to the routes for transports, commodities, and clusters. After subscribing, the socket will receive Routed messages whenever the subscribed route changes. Note that after subscribing, the socket is immediately sent the most up to date route even if it has not changed since subscribing.
 
 ### Request
 ```
 {
-  "routeSubscribe":{
-    "model":"Vehicle",
-    "id":10
-  }
+  "type":"routeSubscribe",
+  "path":"/default/clusterName/t1",
+  "model":"Transport"
 }
 ```
 ### Response
 ```
 {
-  "routeSubscribed":{
-    "model":"Vehicle",
-    "id":10
-  }
-}
-```
-# Get an Application's default cluster
-
-## Request
-```
-{
-  "getApplicationCluster":{
-    "id":"9c4166bb-9535-49e1-8844-1904a0b1f45b"
-  }
-}
-```
-## Response
-```
-{
-  "applicationCluster":{
-    "id":"9c4166bb-9535-49e1-8844-1904a0b1f45b",
-    "clusterId":10
-  }
+  "type":"routeSubscribed",
+  "path":"/default/clusterName/t1",
+  "model":"Transport"
 }
 ```
