@@ -327,6 +327,7 @@ If you create a message that will cause an error on Pathfinder-server, it will s
     "reason":"Model with that path already exists"
   }
 }
+```
 
 # Clusters
 
@@ -379,77 +380,78 @@ clusters can be created from an empty object
 ### Request
 ```
 {
-  "create": {
-    "model":"Cluster",
-    "value":{ }
+  "type":"create",
+  "path":"/default/clusterName",
+  "model":"Cluster",
+  "value":{
+    "path":"/default/clusterName"
   }
 }
 ```
 ### Response
 ```
 {
-   "created": {
-     "model":"Cluster"
-     "value":{
-       "id":10,
-       "commodities":[],
-       "vehicles":[],
-       "subClusters":[]
-     }
+  "type":"created",
+  "path":"/default/clusterName",
+  "model":"Cluster"
+  "value":{
+    "path":"/default/clusterName",
+    "commodities":[],
+    "vehicles":[],
+    "subClusters":[]
   }
 }
 ```
+
 ## Creating a sub cluster
 
-A sub cluster is created by specifying the parent id
+A sub cluster is created by specifying the parent cluster's path plus a cluster name 
 
 ### Request
 ```
 {
-  "create": {
-    "model":"Cluster",
-    "value":{ "parentId":2 }
+  "type":"create":
+  "path":"/default/parentCluster/mySubclusterName",
+  "model":"Cluster",
+  "value":{
+    "path":"/default/parentCluster/mySubclusterName"
   }
 }
 ```
 
 ## deleting a cluster
-Deleting a cluster is similar to deleting a commodity or a vehicle
+Deleting a cluster is similar to deleting a commodity or a transport
 
 ### Request
 ```
 {
-  "delete":{
-    "model":"Cluster",
-    "id":10
-  }
+  "type":"delete"
+  "path":"/default/myCluster",
+  "model":"Cluster"
 }
 ```
 ### Response
 ```
 {
-   "deleted":{
-      "model":"Cluster",
-      "value":{
-        "id": 10,
-        "parent":8,
-        "vehicles":[
-            { "id": 1, "latitude":19, "longitude":77, "metadata":{"capacity":3}, "status":"Offline" },
-            { "id": 2, "latitude":10, "longitude":22, "metadata":{"capacity":4}, "status":"Online" },
-            { "id": 3, "latitude":21, "longitude":31, "metadata":{"capacity":2}, "status":"Offline" }
-        ],
-        "commodities":[
-            { "id":6,                "metadata":{"param":4},
-              "startLatitude":0.123, "startLongitude":0.456,
-              "endLatitude":1.2,     "endLongitude":66,
-              "status":"Waiting" },
-            { "id":8,              "metadata":{"param":3},
-              "startLatitude":923, "startLongitude":5.756,
-              "endLatitude":77,    "endLongitude":606,
-              "status":"DroppedOff" }
-        ],
-        "subclusters":[]
-     }
+  "type":"deleted"
+  "model":"Cluster",
+  "value":{
+    "transports":[
+      {"path":"/default/myCluster/t1", "latitude":19, "longitude":77, "metadata":{"capacity":3}, "status":"Offline"},
+      {"path":"/default/myCluster/t2", "latitude":10, "longitude":22, "metadata":{"capacity":4}, "status":"Online"},
+      {"path":"/default/myCluster/t3","latitude":21, "longitude":31, "metadata":{"capacity":2}, "status":"Offline"}
+    ],
+    "commodities":[
+      {"path":"/default/myCluster/c1",, "metadata":{"param":4},
+        "startLatitude":0.123, "startLongitude":0.456,
+        "endLatitude":1.2, "endLongitude":66,
+        "status":"Waiting"},
+      {"path":"/default/myCluster/c2", "metadata":{"param":3},
+        "startLatitude":923, "startLongitude":5.756,
+        "endLatitude":77, "endLongitude":606,
+        "status":"DroppedOff"}
+    ],
+    "subclusters":[]
   }
 }
 ```
