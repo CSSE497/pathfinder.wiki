@@ -366,6 +366,7 @@ When reading a cluster you will receive all of the cluster's fields. Note, you w
   "model":"Cluster",
   "value":{
     "path":"/default/myCluster",
+    "model":"Cluster",
     "transports":[
       {"path":"/default/myCluster/t1", "model":"Transport", "latitude":19, "longitude":77, "metadata":{"capacity":3}, "status":"Offline"},
       {"path":"/default/myCluster/t2", "model":"Transport", "latitude":10, "longitude":22, "metadata":{"capacity":4}, "status":"Offline"},
@@ -411,7 +412,7 @@ clusters can be created from an empty object
     "path":"/default/clusterName",
     "model":"Cluster",
     "commodities":[],
-    "vehicles":[],
+    "transports":[],
     "subClusters":[]
   }
 }
@@ -424,7 +425,7 @@ A sub cluster is created by specifying the parent cluster's path plus a cluster 
 ### Request
 ```
 {
-  "type":"create":
+  "type":"create",
   "path":"/default/parentCluster/mySubclusterName",
   "model":"Cluster",
   "value":{
@@ -448,9 +449,12 @@ Deleting a cluster is similar to deleting a commodity or a transport
 ### Response
 ```
 {
-  "type":"deleted"
+  "type":"deleted",
+  "path":"/default/myCluster",
   "model":"Cluster",
   "value":{
+    "path":"/default/myCluster",
+    "model":"Cluster",
     "transports":[
       {"path":"/default/myCluster/t1", "model":"Transport", "latitude":19, "longitude":77, "metadata":{"capacity":3}, "status":"Offline"},
       {"path":"/default/myCluster/t2", "model":"Transport", "latitude":10, "longitude":22, "metadata":{"capacity":4}, "status":"Online"},
@@ -506,8 +510,8 @@ The route contains an array of actions which each have a position and a commodit
 ```
 {
   "type":"routed",
-  "path":"/default/c1/t1"
-  "model":"Transport"
+  "path":"/default/c1/t1",
+  "model":"Transport",
   "value":{"path":"/default/c1/t1", "model":"Transport", "latitude":100, "longitude":-150, "metadata":{capacity":3}, "status":"Online"},
   "route":{
     "model":{"path":"/default/c1/t1", "model":"Transport", "latitude":100, "longitude":-150, "metadata":{"capacity":3}, "status":"Online"},
@@ -526,9 +530,10 @@ The route contains an array of actions which each have a position and a commodit
 {
   "type":"routed",
   "path":"/default/cluster1",
-  "model":"Cluster"
+  "model":"Cluster",
   "value":{
     "path":"/default/cluster1",
+    "model":"Cluster",
     "transports":[
       {"path":"/default/cluster1/t1", "model":"Transport", "latitude":100, "longitude":-150, "metadata":{"capacity":3}, "status":"Online"},
       {"path":"/default/cluster1/t2", "model":"Transport", "latitude":90, "longitude":-160, "metadata":{"capacity":2}, "status":"Online"}
@@ -539,7 +544,7 @@ The route contains an array of actions which each have a position and a commodit
       {"path":"/default/cluster1/com3", ... }
     ],
     "subClusters":[
-      {"path":"/default/cluster1/mySubcluster", "model":"Cluster", "vehicles":[], "commodities":[], "subClusters":[] }
+      {"path":"/default/cluster1/mySubcluster", "model":"Cluster", "transports":[], "commodities":[], "subClusters":[] }
     ]
   },  
   "route":[
