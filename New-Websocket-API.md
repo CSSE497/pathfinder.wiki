@@ -80,7 +80,7 @@ The response has a model object that contains the transport as the value
 A new transport requires a path, latitude, longitude, status, and metadata
 ```
 {
-  "type":"create":
+  "type":"create",
   "path":"/default/child/transport1",
   "model":"Transport",
   "value":{
@@ -131,7 +131,7 @@ An update is similar to a create except you need so specify the path of the row 
 ### Response
 ```
 {
-  "type":"updated"
+  "type":"updated",
   "path:"/default/child/anotherTransport",
   "model":"Transport",
   "value":{
@@ -179,7 +179,7 @@ If you create a message that will cause an error on Pathfinder-server, it will s
   "type":"error",
   "path":"/default/child/transport1",
   "model":"Transport",
-  "value": {
+  "value":{
     "reason":"Model with that path already exists"
   }
 }
@@ -196,7 +196,7 @@ Reading Commodities is similar to reading transports, you just use Commodity ins
 {
   "type":"read",
   "path":"/defaut/myCluster/milk",
-  "model":"Commodity",
+  "model":"Commodity"
 }
 ```
 ### Response
@@ -225,7 +225,7 @@ The response has a model object that contains the commodity
 A new commodity requires a startLatitude, startLongitude, endLatitude, endLongitude, metadata, and a path
 ```
 {
-  "type":"create"
+  "type":"create",
   "path":"/default/cluster932/pizza",
   "model":"Commodity",
   "value":{
@@ -234,7 +234,7 @@ A new commodity requires a startLatitude, startLongitude, endLatitude, endLongit
     "startLatitude":0.123,
     "startLongitude":0.456,
     "endLatitude":0.789,
-    "endLongitude":0.101
+    "endLongitude":0.101,
     "metadata":{"param":4},
     "status":"Waiting"
   }
@@ -373,16 +373,16 @@ When reading a cluster you will receive all of the cluster's fields. Note, you w
       {"path":"/default/myCluster/t2", "model":"Transport", "latitude":21, "longitude":31, "metadata":{"capacity":2}, "status":"Offline"}
     ],
     "commodities":[
-    {"path":"/default/myCluster/c1", "model":"Commodity", "metadata":{"param":4},
-      "startLatitude":0.123, "startLongitude":0.456,
-      "endLatitude":1.2, "endLongitude":66,
-      "status":"Inactive"},
-    {"path":"/default/myCluster/c1", "model":"Commodity", "metadata":{"param":3},
-      "startLatitude":923, "startLongitude":5.756,
-      "endLatitude":77, "endLongitude":606,
-      "status":"Inactive" }
+      {"path":"/default/myCluster/c1", "model":"Commodity", "metadata":{"param":4},
+        "startLatitude":0.123, "startLongitude":0.456,
+        "endLatitude":1.2, "endLongitude":66,
+        "status":"Inactive"},
+      {"path":"/default/myCluster/c1", "model":"Commodity", "metadata":{"param":3},
+        "startLatitude":923, "startLongitude":5.756,
+        "endLatitude":77, "endLongitude":606,
+        "status":"Inactive" }
     ],
-        "subClusters":[]
+      "subClusters":[]
   }
 }
 ```
@@ -407,7 +407,7 @@ clusters can be created from an empty object
 {
   "type":"created",
   "path":"/default/clusterName",
-  "model":"Cluster"
+  "model":"Cluster",
   "value":{
     "path":"/default/clusterName",
     "model":"Cluster",
@@ -441,7 +441,7 @@ Deleting a cluster is similar to deleting a commodity or a transport
 ### Request
 ```
 {
-  "type":"delete"
+  "type":"delete",
   "path":"/default/myCluster",
   "model":"Cluster"
 }
@@ -501,7 +501,7 @@ The route request requires the model type and its path
 ```
 {
   "type":"route",
-  "path":"/default/cluster1/t1"
+  "path":"/default/cluster1/t1",
   "model":"Transport"
 }
 ```
@@ -580,7 +580,7 @@ Here is how to get notifications for whenever a commodity or transport is create
 {
   "type":"subscribe",
   "path":"/default/clusterName",
-  "model":"Cluster",
+  "model":"Cluster"
 }
 ```
 
