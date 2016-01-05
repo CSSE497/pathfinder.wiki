@@ -4,6 +4,18 @@ Minutes are not kept for daily stand-ups. They are only kept for significant tea
 
 Minutes were not taken for the first few meetings of the year. The first meeting with recorded minutes was on September 13.
 
+# January 5 - Prof Meeting, 12:40 pm
+* Julia problems
+  * JUMP macros
+  * Data binding
+* Server websocket updates
+  * Clusters by path
+  * New websocket api
+* Android SDK notifications done
+* Google maps size requirements are very small (10x10 matrix)
+  * Might need to use something else
+* Scaling could end up being a problem
+
 # December 8 - Prof Meeting, 12:45 pm
 * Mike meeting last week
 * Getting Julia started
