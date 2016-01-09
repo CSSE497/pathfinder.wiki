@@ -37,10 +37,9 @@ socket.onmessage = function(msg){
 };
 
 var msg = {
-  "read":{
-    "model":"Vehicle",
-    "id":4
-  }
+  "message":"Read",
+  "model":"Vehicle",
+  "id":4
 };
 socket.send(Json.stringify(msg));
 ```
@@ -50,10 +49,9 @@ For the request, you specify the Vehicle type and provide the id of the desired 
 
 ```
 {
-   "read": {
-     "model":"Vehicle",
-     "id":4,
-    }
+   "message":"Read",
+   "model":"Vehicle",
+   "id":4
 }
 ```
 ### Response
@@ -61,15 +59,14 @@ The response has a model object that contains the vehicle as the value
 
 ```
 {
-    "model":{
-      "model":"Vehicle",
-      "value":{
-        "id":4,
-        "longitude":2,
-        "latitude":7,
-        "status":"Online",
-        "metadata":{"capacity":6}
-      }
+    "message":"Model",
+    "model":"Vehicle",
+    "value":{
+      "id":4,
+      "longitude":2,
+      "latitude":7,
+      "status":"Online",
+      "metadata":{"capacity":6}
     }
 }
 ```
@@ -79,15 +76,14 @@ The response has a model object that contains the vehicle as the value
 A new vehicle requires a latitude, longitude, capacity, and clusterId
 ```
 {
-  "create":{
-    "model":"Vehicle",
-    "value":{
-      "latitude":0.123,
-      "longitude":0.456,
-      "metadata":{"capacity":4},
-      "status":"Online",
-      "clusterId":3
-    }
+  "message":"Create",
+  "model":"Vehicle",
+  "value":{
+    "latitude":0.123,
+    "longitude":0.456,
+    "metadata":{"capacity":4},
+    "status":"Online",
+    "clusterId":3
   }
 }
 ```
@@ -95,16 +91,15 @@ A new vehicle requires a latitude, longitude, capacity, and clusterId
 The response is an object with created which has the vehicle as the value
 ```
 {
-   "created":{
-     "model":"Vehicle",
-     "value":{
-        "id":20,
-        "latitude":0.123,
-        "longitude":0.456,
-        "status":"Online",
-        "metadata":{"capacity":4}
-     }
-   }
+  "message":"Created",
+  "model":"Vehicle",
+  "value":{
+    "id":20,
+    "latitude":0.123,
+    "longitude":0.456,
+    "status":"Online",
+    "metadata":{"capacity":4}
+  }
 }
 ```
 ## Update Vehicle
@@ -115,29 +110,27 @@ An update is similar to a create except you need so specify the id of the row th
 
 ```
 {
-   "update":{
-     "model":"Vehicle",
-     "id":6,
-     "value":{
-       "latitude":1.2,
-       "longitude":66,
-       "metadata":{"capacity":10,"email":"myemail@gmail.com"}
-     }
-   }
+  "message":"Update",
+  "model":"Vehicle",
+  "id":6,
+  "value":{
+    "latitude":1.2,
+    "longitude":66,
+    "metadata":{"capacity":10,"email":"myemail@gmail.com"}
+  }
 }
 ```
 ### Response
 ```
 {
-   "updated":{
-     "model":"Vehicle",
-     "value":{
-       "id":6,
-       "latitude":0.123,
-       "longitude":0.456,
-       "status":"Online",
-       "metadata":{"capacity":10,"email":"myemail@gmail.com"}
-     }
+  "message":"Updated",
+  "model":"Vehicle",
+  "value":{
+    "id":6,
+    "latitude":0.123,
+    "longitude":0.456,
+    "status":"Online",
+    "metadata":{"capacity":10,"email":"myemail@gmail.com"}
   }
 }
 ```
@@ -146,26 +139,24 @@ An update is similar to a create except you need so specify the id of the row th
 ### Request
 ```
 {
-   "delete":{
-     "model":"Vehicle",
-     "id":4
-   }
+  "message":"Delete",
+  "model":"Vehicle",
+  "id":4
 }
 ```
 
 ### Response
 ```
 {
-   "deleted":{
-     "model":"Vehicle",
-     "value":{
-       "id":4,
-       "latitude":40,
-       "longitude":30,
-       "status":"Offline",
-       "metadata":{"capacity":11}
-     }
-   }
+  "message":"Deleted",
+  "model":"Vehicle",
+  "value":{
+    "id":4,
+    "latitude":40,
+    "longitude":30,
+    "status":"Offline",
+    "metadata":{"capacity":11}
+  }
 }
 ```
 
@@ -179,10 +170,9 @@ Reading Commodities is similar to reading vehicles, you just use Commodity inste
 
 ```
 {
-   "read": {
-     "model":"Commodity",
-     "id":4
-    }
+   "message":"Read",
+   "model":"Commodity",
+   "id":4
 }
 ```
 ### Response
@@ -190,16 +180,15 @@ The response has a model object that contains the commodity
 
 ```
 {
-    "model":{
-      "model":"Commodity",
-      "value":{
-        "id":4,
-        "longitude":2,
-        "latitude":7,
-        "status":"PickedUp",
-        "metadata":{"param":6}
-      }
-    }
+  "message":"Model",
+  "model":"Commodity",
+  "value":{
+    "id":4,
+    "longitude":2,
+    "latitude":7,
+    "status":"PickedUp",
+    "metadata":{"param":6}
+  }
 }
 ```
 ## Create Commodity
@@ -208,17 +197,16 @@ The response has a model object that contains the commodity
 A new commodity requires a startLatitude, startLongitude, endLatitude, endLongitude, a param, and a clusterId
 ```
 {
-  "create":{
-    "model":"Commodity",
-    "value":{
-      "startLatitude":0.123,
-      "startLongitude":0.456,
-      "endLatitude":0.789,
-      "endLongitude":0.101
-      "metadata":{"param":4},
-      "status":"Waiting",
-      "clusterId":5
-    }
+  "message":"Create",
+  "model":"Commodity",
+  "value":{
+    "startLatitude":0.123,
+    "startLongitude":0.456,
+    "endLatitude":0.789,
+    "endLongitude":0.101
+    "metadata":{"param":4},
+    "status":"Waiting",
+    "clusterId":5
   }
 }
 ```
@@ -226,18 +214,17 @@ A new commodity requires a startLatitude, startLongitude, endLatitude, endLongit
 The response is an object with created which has the Commodity
 ```
 {
-   "created":{
-     "model":"Commodity",
-     "value":{
-       "id":20,
-       "startLatitude":0.123,
-       "startLongitude":0.456,
-       "endLatitude":0.789,
-       "endLongitude":0.101,
-       "status":"Waiting",
-       "metadata":{"param":4}
-     }
-   }
+  "message":"Created",
+  "model":"Commodity",
+  "value":{
+    "id":20,
+    "startLatitude":0.123,
+    "startLongitude":0.456,
+    "endLatitude":0.789,
+    "endLongitude":0.101,
+    "status":"Waiting",
+    "metadata":{"param":4}
+  }
 }
 ```
 ## Update Commodity
@@ -248,31 +235,29 @@ An update is similar to a create except you need so specify the id of the row th
 
 ```
 {
-   "update":{
-     "model":"Commodity",
-     "id":6,
-     "value":{
-       "endLatitude":1.2,
-       "endLongitude":66,
-       "status":"DroppedOff"
-     }
-   }
+  "message":"Update",
+  "model":"Commodity",
+  "id":6,
+  "value":{
+    "endLatitude":1.2,
+    "endLongitude":66,
+    "status":"DroppedOff"
+  }
 }
 ```
 ### Response
 ```
 {
-   "updated":{
-     "model":"Vehicle",
-     "value":{
-      "id":6
-      "startLatitude":0.123,
-      "startLongitude":0.456,
-       "endLatitude":1.2,
-       "endLongitude":66,
-       "status":"DroppedOff",
-       "metadata":{"param":4}
-     }
+  "message":"Updated",
+  "model":"Vehicle",
+  "value":{
+    "id":6
+    "startLatitude":0.123,
+    "startLongitude":0.456,
+    "endLatitude":1.2,
+    "endLongitude":66,
+    "status":"DroppedOff",
+    "metadata":{"param":4}
   }
 }
 ```
@@ -283,28 +268,26 @@ Like a vehicle, you delete the commodity by specifying its id
 ### Request
 ```
 {
-   "delete":{
-     "model":"Commodity",
-     "id":4
-   }
+  "message":"Delete",
+  "model":"Commodity",
+  "id":4
 }
 ```
 
 ### Response
 ```
 {
-   "deleted":{
-     "model":"Commodity",
-     "value":{
-       "id":6,
-       "startLatitude":0.123,
-       "startLongitude":0.456,
-       "endLatitude":1.2,
-       "endLongitude":66,
-       "status":"Cancelled",
-       "metadata":{"param":4}
-     }
-   }
+  "message":"Deleted",
+  "model":"Commodity",
+  "value":{
+    "id":6,
+    "startLatitude":0.123,
+    "startLongitude":0.456,
+    "endLatitude":1.2,
+    "endLongitude":66,
+    "status":"Cancelled",
+    "metadata":{"param":4}
+  }
 }
 ```
 
@@ -318,39 +301,38 @@ Clusters can read, created and deleted
 
 ```
 {
-   "read":{
-     "model":"Cluster",
-     "id":8
-   }
+   "message":"Read",
+   "model":"Cluster",
+   "id":8
 }
 ```
 ### Response
 ```
 {
-   "model":{
-      "model":"Cluster",
-      "value":{
-        "id": 10,
-        "parent":8,
-        "vehicles":[
-            { "id": 1, "latitude":19, "longitude":77, "metadata":{"capacity":3}, "status":"Offline" },
-            { "id": 2, "latitude":10, "longitude":22, "metadata":{"capacity":4}, "status":"Offline" },
-            { "id": 3, "latitude":21, "longitude":31, "metadata":{"capacity":2}, "status":"Offline" }
-        ],
-        "commodities":[
-            { "id":6,                "metadata":{"param":4},
-              "startLatitude":0.123, "startLongitude":0.456,
-              "endLatitude":1.2,     "endLongitude":66,
-              "status":"Inactive" },
-            { "id":8,              "metadata":{"param":3},
-              "startLatitude":923, "startLongitude":5.756,
-              "endLatitude":77,    "endLongitude":606,
-              "status":"Inactive" }
-        ],
-        "subClusters":[]
-     }
+  "message":"Model"
+  "model":"Cluster",
+  "value":{
+    "id": 10,
+    "parent":8,
+    "vehicles":[
+      { "id": 1, "latitude":19, "longitude":77, "metadata":{"capacity":3}, "status":"Offline" },
+      { "id": 2, "latitude":10, "longitude":22, "metadata":{"capacity":4}, "status":"Offline" },
+      { "id": 3, "latitude":21, "longitude":31, "metadata":{"capacity":2}, "status":"Offline" }
+    ],
+    "commodities":[
+      { "id":6,                "metadata":{"param":4},
+        "startLatitude":0.123, "startLongitude":0.456,
+        "endLatitude":1.2,     "endLongitude":66,
+        "status":"Inactive" },
+      { "id":8,              "metadata":{"param":3},
+        "startLatitude":923, "startLongitude":5.756,
+        "endLatitude":77,    "endLongitude":606,
+        "status":"Inactive" }
+    ],
+    "subClusters":[]
   }
 }
+
 ```
 ## Creating a cluster
 
@@ -359,37 +341,35 @@ clusters can be created from an empty object
 ### Request
 ```
 {
-  "create": {
-    "model":"Cluster",
-    "value":{ }
-  }
+  "message":"Create",
+  "model":"Cluster",
+  "value":{ }
 }
+
 ```
 ### Response
 ```
 {
-   "created": {
-     "model":"Cluster"
-     "value":{
-       "id":10,
-       "commodities":[],
-       "vehicles":[],
-       "subClusters":[]
-     }
+  "message":"Created",
+  "model":"Cluster",
+  "value":{
+    "id":10,
+    "commodities":[],
+    "vehicles":[],
+    "subClusters":[]
   }
 }
 ```
-## Creating a sub cluster
+## Creating a subcluster
 
-A sub cluster is created by specifying the parent id
+A subcluster is created by specifying the parent id
 
 ### Request
 ```
 {
-  "create": {
-    "model":"Cluster",
-    "value":{ "parentId":2 }
-  }
+  "message":"Create",
+  "model":"Cluster",
+  "value":{ "parentId":2 }
 }
 ```
 
@@ -399,39 +379,38 @@ Deleting a cluster is similar to deleting a commodity or a vehicle
 ### Request
 ```
 {
-  "delete":{
-    "model":"Cluster",
-    "id":10
-  }
+  "message":"Delete",
+  "model":"Cluster",
+  "id":10
 }
 ```
 ### Response
 ```
 {
-   "deleted":{
-      "model":"Cluster",
-      "value":{
-        "id": 10,
-        "parent":8,
-        "vehicles":[
-            { "id": 1, "latitude":19, "longitude":77, "metadata":{"capacity":3}, "status":"Offline" },
-            { "id": 2, "latitude":10, "longitude":22, "metadata":{"capacity":4}, "status":"Online" },
-            { "id": 3, "latitude":21, "longitude":31, "metadata":{"capacity":2}, "status":"Offline" }
-        ],
-        "commodities":[
-            { "id":6,                "metadata":{"param":4},
-              "startLatitude":0.123, "startLongitude":0.456,
-              "endLatitude":1.2,     "endLongitude":66,
-              "status":"Waiting" },
-            { "id":8,              "metadata":{"param":3},
-              "startLatitude":923, "startLongitude":5.756,
-              "endLatitude":77,    "endLongitude":606,
-              "status":"DroppedOff" }
-        ],
-        "subclusters":[]
-     }
+  "message":"Deleted",
+  "model":"Cluster",
+  "value":{
+    "id": 10,
+    "parent":8,
+    "vehicles":[
+      { "id": 1, "latitude":19, "longitude":77, "metadata":{"capacity":3}, "status":"Offline" },
+      { "id": 2, "latitude":10, "longitude":22, "metadata":{"capacity":4}, "status":"Online" },
+      { "id": 3, "latitude":21, "longitude":31, "metadata":{"capacity":2}, "status":"Offline" }
+    ],
+    "commodities":[
+      { "id":6,                "metadata":{"param":4},
+        "startLatitude":0.123, "startLongitude":0.456,
+        "endLatitude":1.2,     "endLongitude":66,
+        "status":"Waiting" },
+      { "id":8,              "metadata":{"param":3},
+        "startLatitude":923, "startLongitude":5.756,
+        "endLatitude":77,    "endLongitude":606,
+        "status":"DroppedOff" }
+    ],
+    "subclusters":[]
   }
 }
+
 ```
 # Routes
 
@@ -444,74 +423,74 @@ The route request requires the model type and its id
 ### Request
 ```
 {
-  "route":{
-    "model":"Vehicle"
-    "id":78
-  }
+  "message":"Route",
+  "model":"Vehicle",
+  "id":78
 }
+
 ```
 ### Response
 The route contains an array of actions which each have a position and a commodity, note that if a Route request is made for a cluster, the route value is an array of all the routes in the cluster.
 ```
 {
-  "routed":{
-    "model":"Vehicle"
-    "value":{"id":78, "latitude":100, "longitude":-150, "metadata":{capacity":3}, "status":"Online"},
-    "route":{
+  "message":"Routed",
+  "model":"Vehicle"
+  "value":{"id":78, "latitude":100, "longitude":-150, "metadata":{capacity":3}, "status":"Online"},
+  "route":{
+    "Vehicle":{"id":78, "latitude":100, "longitude":-150, "metadata":{"capacity":3}, "status":"Online"},
+    "actions":[
+      { "action":"start","latitude":100,"longitude":-150 },
+      { "action":"pickup","latitude":20,"longitude":5,
+        "commodity":{ "id":20, "startLatitude":20, "startLongitude":5, "endLatitude":5, "endLongitude":12, "metadata":{"param":3}, "status":"Waiting" },
+      { "action":"pickup","latitude":12,"longitude":20,"commodity":{ "id":21, \\ other commodity fields } },
+      { "action":"dropoff","latitude":2,"longitude":30,"commodity":{ "id":21, \\ other commodity fields }  },
+      { "action":"dropoff","latitude":5,"longitude":12,"commodity":{ "id":20, \\ other commodity fields } }
+    ]
+  }
+}
+
+```
+### Routed message for a cluster
+```
+{
+  "message":"Routed",
+  "model":"Cluster",
+  "value":{
+    "id":2,
+    "vehicles":[
+      {"id":78,"latitude":100, "longitude":-150, "metadata":{"capacity":3}, "status":"Online"},
+      {"id":10,"latitude":90, "longitude":-160, "metadata":{"capacity":2}, "status":"Online"}
+    ],
+    "commodities":[
+      { "id":20, "startLatitude":20, "startLongitude":5, "endLatitude":5, "endLongitude":12, "metadata":{"param":3}, "status":"Waiting" },
+      { "id":21, ... },
+      { "id":30, ... }
+    ],
+    "subClusters":[
+      { "id:30, "vehicles":[], "commodities":[], "subClusters":[] }
+    ]
+  },  
+  "route":[
+    {
       "Vehicle":{"id":78, "latitude":100, "longitude":-150, "metadata":{"capacity":3}, "status":"Online"},
       "actions":[
         { "action":"start","latitude":100,"longitude":-150 },
         { "action":"pickup","latitude":20,"longitude":5,
           "commodity":{ "id":20, "startLatitude":20, "startLongitude":5, "endLatitude":5, "endLongitude":12, "metadata":{"param":3}, "status":"Waiting" },
-        { "action":"pickup","latitude":12,"longitude":20,"commodity":{ "id":21, \\ other commodity fields } },
-        { "action":"dropoff","latitude":2,"longitude":30,"commodity":{ "id":21, \\ other commodity fields }  },
-        { "action":"dropoff","latitude":5,"longitude":12,"commodity":{ "id":20, \\ other commodity fields } }
+        { "action":"pickup","latitude":12,"longitude":20,"commodity":{ "id":21, /* other commodity fields */} },
+        { "action":"dropoff","latitude":2,"longitude":30,"commodity":{ "id":21, /* other commodity fields */} },
+        { "action":"dropoff","latitude":5,"longitude":12,"commodity":{ "id":20, /* other commodity fields */} }
+      ]
+    },{
+      "vehicle":{"id":10,"latitude":90, "longitude":-160, "metadata":{"capacity":2}, "status":"Online"},
+      "actions":[
+        { "action":"start", "latitude":90, "longitude":-160, "commodity":{ "id":30, ... }},
+        { "action":"pickup", "latitude":89, "longitude":-150, "commodity":{ "id":12, ... }}
       ]
     }
-  }
+  ]
 }
-```
-### Routed message for a cluster
-```
-{
-  "routed":{
-    "model":"Cluster"
-    "value":{
-      "id":2,
-      "vehicles":[
-        {"id":78,"latitude":100, "longitude":-150, "metadata":{"capacity":3}, "status":"Online"},
-        {"id":10,"latitude":90, "longitude":-160, "metadata":{"capacity":2}, "status":"Online"}
-      ],
-      "commodities":[
-        { "id":20, "startLatitude":20, "startLongitude":5, "endLatitude":5, "endLongitude":12, "metadata":{"param":3}, "status":"Waiting" },
-        { "id":21, ... },
-        { "id":30, ... }
-      ],
-      "subClusters":[
-        { "id:30, "vehicles":[], "commodities":[], "subClusters":[] }
-      ]
-    },  
-    "route":[
-      {
-        "Vehicle":{"id":78, "latitude":100, "longitude":-150, "metadata":{"capacity":3}, "status":"Online"},
-        "actions":[
-          { "action":"start","latitude":100,"longitude":-150 },
-          { "action":"pickup","latitude":20,"longitude":5,
-            "commodity":{ "id":20, "startLatitude":20, "startLongitude":5, "endLatitude":5, "endLongitude":12, "metadata":{"param":3}, "status":"Waiting" },
-          { "action":"pickup","latitude":12,"longitude":20,"commodity":{ "id":21, /* other commodity fields */} },
-          { "action":"dropoff","latitude":2,"longitude":30,"commodity":{ "id":21, /* other commodity fields */} },
-          { "action":"dropoff","latitude":5,"longitude":12,"commodity":{ "id":20, /* other commodity fields */} }
-        ]
-      },{
-        "vehicle":{"id":10,"latitude":90, "longitude":-160, "metadata":{"capacity":2}, "status":"Online"},
-        "actions":[
-          { "action":"start", "latitude":90, "longitude":-160, "commodity":{ "id":30, ... }},
-          { "action":"pickup", "latitude":89, "longitude":-150, "commodity":{ "id":12, ... }}
-        ]
-      }
-    ]
-  }
-}
+
 ```
 
 # Subscriptions
@@ -523,20 +502,18 @@ Here is how to get notifications for whenever a vehicle is changed in a cluster,
 ### Request
 ```
 {
-  "subscribe":{
-    "model":"Vehicle",
-    "clusterId":10
-  }
+  "message":"Subscribe",
+  "model":"Vehicle",
+  "clusterId":10
 }
 ```
 
 ### Response
 ```
 {
-  "Subscribed":{
-    "model":"Vehicle",
-    "clusterId":10
-  }
+  "message":"Subscribed",
+  "model":"Vehicle",
+  "clusterId":10
 }
 ```
 You now will receive either a Created, Updated or Deleted message whenever a vehicle is created, updated, or deleted in the cluster
@@ -547,20 +524,20 @@ Sometimes you may want to subscribe to a specific vehicle or commodity, such as 
 ### Request
 ```
 {
-  "subscribe":{
-    "model":"Vehicle",
-    "id":6
-  }
+  "message":"Subscribe",
+  "model":"Vehicle",
+  "id":6
 }
+
 ```
 ### Response
 ```
 {
-  "subscribed":{
-    "model":"Vehicle",
-    "id":6
-  }
+  "message":"Subscribed",
+  "model":"Vehicle",
+  "id":6
 }
+
 ```
 You now will receive Update messages whenever the vehicle is modified
 
@@ -570,19 +547,18 @@ Route subscriptions are similar to subscriptions except you receive the subscrib
 ### Request
 ```
 {
-  "routeSubscribe":{
-    "model":"Vehicle",
-    "id":10
-  }
+  "message":"RouteSubscribe",
+  "model":"Vehicle",
+  "id":10
 }
+
 ```
 ### Response
 ```
 {
-  "routeSubscribed":{
-    "model":"Vehicle",
-    "id":10
-  }
+  "message":"RouteSubscribed",
+  "model":"Vehicle",
+  "id":10
 }
 ```
 # Get an Application's default cluster
@@ -590,17 +566,15 @@ Route subscriptions are similar to subscriptions except you receive the subscrib
 ## Request
 ```
 {
-  "getApplicationCluster":{
-    "id":"9c4166bb-9535-49e1-8844-1904a0b1f45b"
-  }
+  "message":"GetApplicationCluster",
+  "id":"9c4166bb-9535-49e1-8844-1904a0b1f45b"
 }
 ```
 ## Response
 ```
 {
-  "applicationCluster":{
-    "id":"9c4166bb-9535-49e1-8844-1904a0b1f45b",
-    "clusterId":10
-  }
+  "message":"ApplicationCluster",
+  "id":"9c4166bb-9535-49e1-8844-1904a0b1f45b",
+  "clusterId":10
 }
 ```
