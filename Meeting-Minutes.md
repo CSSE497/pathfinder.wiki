@@ -4,6 +4,25 @@ Minutes are not kept for daily stand-ups. They are only kept for significant tea
 
 Minutes were not taken for the first few meetings of the year. The first meeting with recorded minutes was on September 13.
 
+# January 12 - Prof Meeting, 12:40 pm
+* Website updated
+  * dashboard
+  * App ids
+  * objective functions
+* Ios app
+  * show off objective functions
+* Going to look into larger request sizes than five transports and commodities
+* SSL cert added
+* Android Sample app is getting there
+* Response time of container engine
+  * Switched CPU types GCP
+* Next Sprint
+  * Try bigger sets to see if linear programming is fast enough
+  * SSL for web sockets
+  * Get further in Android sample app
+  * Add clusters on the website
+  
+
 # January 5 - Prof Meeting, 12:40 pm
 * Julia problems
   * JUMP macros
