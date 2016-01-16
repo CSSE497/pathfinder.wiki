@@ -312,8 +312,7 @@ Clusters can read, created and deleted
   "message":"Model"
   "model":"Cluster",
   "value":{
-    "id": "cluster",
-    "parent":8,
+    "path": "cluster",
     "vehicles":[
       { "id": 1, "latitude":19, "longitude":77, "metadata":{"capacity":3}, "status":"Offline" },
       { "id": 2, "latitude":10, "longitude":22, "metadata":{"capacity":4}, "status":"Offline" },
@@ -390,7 +389,7 @@ Deleting a cluster is similar to deleting a commodity or a vehicle
   "message":"Deleted",
   "model":"Cluster",
   "value":{
-    "id": "cluster",
+    "path": "cluster",
     "parent":8,
     "vehicles":[
       { "id": 1, "latitude":19, "longitude":77, "metadata":{"capacity":3}, "status":"Offline" },
