@@ -2,7 +2,7 @@
 
 ## Vehicle
 * id - the unique id for a vehicle, is an integer
-* clusterId - the id of the cluster containing the vehicle
+* clusterPath - the path of the cluster containing the vehicle
 * latitude/longitude - floats indicating the gps position of the vehicle
 * metadata - a json object used to store information
 * status - indicates the status of the vehicle
@@ -11,7 +11,7 @@
 
 ## Commodity
 * id - the unique id for the commodity
-* clusterId - the id of the cluster containing the commodity
+* clusterPath - the path of the cluster containing the commodity
 * startLatitude/startLongitude - floats indicating the position the commodity is being picked up from
 * endLatitude/endLongitude - floats indicating the position the commodity is to be dropped off at
 * metadata - a json object used to store information
@@ -83,7 +83,7 @@ A new vehicle requires a latitude, longitude, capacity, and clusterId
     "longitude":0.456,
     "metadata":{"capacity":4},
     "status":"Online",
-    "clusterId":3
+    "clusterPath":"appcluster/subcluster"
   }
 }
 ```
@@ -206,7 +206,7 @@ A new commodity requires a startLatitude, startLongitude, endLatitude, endLongit
     "endLongitude":0.101
     "metadata":{"param":4},
     "status":"Waiting",
-    "clusterId":5
+    "clusterPath":"cluster/subcluster"
   }
 }
 ```
@@ -303,7 +303,7 @@ Clusters can read, created and deleted
 {
    "message":"Read",
    "model":"Cluster",
-   "id":8
+   "id":"APP-CLUSTER/cluster"
 }
 ```
 ### Response
@@ -312,7 +312,7 @@ Clusters can read, created and deleted
   "message":"Model"
   "model":"Cluster",
   "value":{
-    "id": 10,
+    "id": "cluster",
     "parent":8,
     "vehicles":[
       { "id": 1, "latitude":19, "longitude":77, "metadata":{"capacity":3}, "status":"Offline" },
@@ -336,14 +336,14 @@ Clusters can read, created and deleted
 ```
 ## Creating a cluster
 
-clusters can be created from an empty object
+clusters can be created with a path
 
 ### Request
 ```
 {
   "message":"Create",
   "model":"Cluster",
-  "value":{ }
+  "value":{ "path":"app-id" }
 }
 
 ```
@@ -362,14 +362,14 @@ clusters can be created from an empty object
 ```
 ## Creating a subcluster
 
-A subcluster is created by specifying the parent id
+A subcluster is created by placing the parent path in front of the subCluster name separated by a slash
 
 ### Request
 ```
 {
   "message":"Create",
   "model":"Cluster",
-  "value":{ "parentId":2 }
+  "value":{ "path":"api-id/subCluster" }
 }
 ```
 
@@ -381,7 +381,7 @@ Deleting a cluster is similar to deleting a commodity or a vehicle
 {
   "message":"Delete",
   "model":"Cluster",
-  "id":10
+  "id":"cluster"
 }
 ```
 ### Response
@@ -390,7 +390,7 @@ Deleting a cluster is similar to deleting a commodity or a vehicle
   "message":"Deleted",
   "model":"Cluster",
   "value":{
-    "id": 10,
+    "id": "cluster",
     "parent":8,
     "vehicles":[
       { "id": 1, "latitude":19, "longitude":77, "metadata":{"capacity":3}, "status":"Offline" },
@@ -456,7 +456,7 @@ The route contains an array of actions which each have a position and a commodit
   "message":"Routed",
   "model":"Cluster",
   "value":{
-    "id":2,
+    "id":"ClusterPath",
     "vehicles":[
       {"id":78,"latitude":100, "longitude":-150, "metadata":{"capacity":3}, "status":"Online"},
       {"id":10,"latitude":90, "longitude":-160, "metadata":{"capacity":2}, "status":"Online"}
@@ -467,7 +467,7 @@ The route contains an array of actions which each have a position and a commodit
       { "id":30, ... }
     ],
     "subClusters":[
-      { "id:30, "vehicles":[], "commodities":[], "subClusters":[] }
+      { "id":"ClusterPath/subCluster", "vehicles":[], "commodities":[], "subClusters":[] }
     ]
   },  
   "route":[
@@ -504,7 +504,7 @@ Here is how to get notifications for whenever a vehicle is changed in a cluster,
 {
   "message":"Subscribe",
   "model":"Vehicle",
-  "clusterId":10
+  "clusterPath":"clusterPath"
 }
 ```
 
@@ -513,7 +513,7 @@ Here is how to get notifications for whenever a vehicle is changed in a cluster,
 {
   "message":"Subscribed",
   "model":"Vehicle",
-  "clusterId":10
+  "clusterPath":"clusterPath"
 }
 ```
 You now will receive either a Created, Updated or Deleted message whenever a vehicle is created, updated, or deleted in the cluster
