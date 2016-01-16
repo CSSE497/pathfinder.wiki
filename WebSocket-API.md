@@ -83,7 +83,7 @@ A new vehicle requires a latitude, longitude, capacity, and clusterId
     "longitude":0.456,
     "metadata":{"capacity":4},
     "status":"Online",
-    "clusterPath":"appcluster/subcluster"
+    "clusterId":"appcluster/subcluster"
   }
 }
 ```
@@ -206,7 +206,7 @@ A new commodity requires a startLatitude, startLongitude, endLatitude, endLongit
     "endLongitude":0.101
     "metadata":{"param":4},
     "status":"Waiting",
-    "clusterPath":"cluster/subcluster"
+    "clusterId":"cluster/subcluster"
   }
 }
 ```
@@ -368,7 +368,7 @@ A subcluster is created by placing the parent path in front of the subCluster na
 {
   "message":"Create",
   "model":"Cluster",
-  "value":{ "path":"api-id/subCluster" }
+  "value":{ "id":"api-id/subCluster" }
 }
 ```
 
@@ -389,7 +389,7 @@ Deleting a cluster is similar to deleting a commodity or a vehicle
   "message":"Deleted",
   "model":"Cluster",
   "value":{
-    "path": "cluster",
+    "id": "cluster",
     "parent":8,
     "vehicles":[
       { "id": 1, "latitude":19, "longitude":77, "metadata":{"capacity":3}, "status":"Offline" },
@@ -512,7 +512,7 @@ Here is how to get notifications for whenever a vehicle is changed in a cluster,
 {
   "message":"Subscribed",
   "model":"Vehicle",
-  "clusterPath":"clusterPath"
+  "clusterId":"clusterPath"
 }
 ```
 You now will receive either a Created, Updated or Deleted message whenever a vehicle is created, updated, or deleted in the cluster
