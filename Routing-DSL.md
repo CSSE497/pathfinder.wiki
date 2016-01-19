@@ -11,4 +11,4 @@ Minimize total vehicle distance: `sum{distances[k1,k2]*x[k1,k2,i],k1=RA,k2=RA,i=
 
 Minimize total time: `sum{durations[k1,k2]*x[k1,k2,i],k1=RA,k2=RA,i=VA}`
 
-Minimize total passenger distance: `sum{distances[k1,]*y[,(k1,k2)=XA,i=VA}
+Minimize total passenger distance: `sum{distances[k1,]*y[,(k1,k2)=XA,i=VA}`
