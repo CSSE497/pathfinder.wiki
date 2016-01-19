@@ -1,8 +1,7 @@
 For now this is just a scratchpad of Adam's thoughts.
 
-Julia Examples
+JuMP objective functions
 
-Min Distances
-sum{distances[k1,k2]*x[k1,k2,i],k1=RA,k2=RA,i=VA}
-sum{durations[k1,k2]*x[k1,k2,i],k1=RA,k2=RA,i=VA}
+Minimize total distance: `sum{distances[k1,k2]*x[k1,k2,i],k1=RA,k2=RA,i=VA}`
+Minimize total time: `sum{durations[k1,k2]*x[k1,k2,i],k1=RA,k2=RA,i=VA}`
 
