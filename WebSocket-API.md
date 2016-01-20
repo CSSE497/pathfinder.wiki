@@ -2,7 +2,7 @@
 
 ## Vehicle
 * id - the unique id for a vehicle, is an integer
-* clusterPath - the path of the cluster containing the vehicle
+* clusterId - the path of the cluster containing the vehicle
 * latitude/longitude - floats indicating the gps position of the vehicle
 * metadata - a json object used to store information
 * status - indicates the status of the vehicle
@@ -11,7 +11,7 @@
 
 ## Commodity
 * id - the unique id for the commodity
-* clusterPath - the path of the cluster containing the commodity
+* clusterId - the path of the cluster containing the commodity
 * startLatitude/startLongitude - floats indicating the position the commodity is being picked up from
 * endLatitude/endLongitude - floats indicating the position the commodity is to be dropped off at
 * metadata - a json object used to store information
@@ -312,7 +312,7 @@ Clusters can read, created and deleted
   "message":"Model"
   "model":"Cluster",
   "value":{
-    "path": "cluster",
+    "id": "cluster",
     "vehicles":[
       { "id": 1, "latitude":19, "longitude":77, "metadata":{"capacity":3}, "status":"Offline" },
       { "id": 2, "latitude":10, "longitude":22, "metadata":{"capacity":4}, "status":"Offline" },
@@ -342,7 +342,7 @@ clusters can be created with a path
 {
   "message":"Create",
   "model":"Cluster",
-  "value":{ "path":"app-id" }
+  "value":{ "id":"app-id" }
 }
 
 ```
@@ -361,7 +361,7 @@ clusters can be created with a path
 ```
 ## Creating a subcluster
 
-A subcluster is created by placing the parent path in front of the subCluster name separated by a slash
+A subcluster is created by placing the parent id in front of the subCluster name separated by a slash
 
 ### Request
 ```
@@ -503,7 +503,7 @@ Here is how to get notifications for whenever a vehicle is changed in a cluster,
 {
   "message":"Subscribe",
   "model":"Vehicle",
-  "clusterPath":"clusterPath"
+  "clusterId":"clusterPath"
 }
 ```
 
