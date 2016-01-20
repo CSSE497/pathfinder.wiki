@@ -66,7 +66,8 @@ The response has a model object that contains the vehicle as the value
       "longitude":2,
       "latitude":7,
       "status":"Online",
-      "metadata":{"capacity":6}
+      "metadata":{"capacity":6},
+      "commodities":[]
     }
 }
 ```
@@ -98,7 +99,8 @@ The response is an object with created which has the vehicle as the value
     "latitude":0.123,
     "longitude":0.456,
     "status":"Online",
-    "metadata":{"capacity":4}
+    "metadata":{"capacity":4},
+    "commodities":[]
   }
 }
 ```
@@ -130,7 +132,8 @@ An update is similar to a create except you need so specify the id of the row th
     "latitude":0.123,
     "longitude":0.456,
     "status":"Online",
-    "metadata":{"capacity":10,"email":"myemail@gmail.com"}
+    "metadata":{"capacity":10,"email":"myemail@gmail.com"},
+    "commodities":[]
   }
 }
 ```
@@ -155,7 +158,8 @@ An update is similar to a create except you need so specify the id of the row th
     "latitude":40,
     "longitude":30,
     "status":"Offline",
-    "metadata":{"capacity":11}
+    "metadata":{"capacity":11},
+    "commodities":[]
   }
 }
 ```
@@ -187,7 +191,8 @@ The response has a model object that contains the commodity
     "longitude":2,
     "latitude":7,
     "status":"PickedUp",
-    "metadata":{"param":6}
+    "metadata":{"param":6},
+    "vehicleId":6
   }
 }
 ```
@@ -257,7 +262,8 @@ An update is similar to a create except you need so specify the id of the row th
     "endLatitude":1.2,
     "endLongitude":66,
     "status":"DroppedOff",
-    "metadata":{"param":4}
+    "metadata":{"param":4},
+    "commodities":[]
   }
 }
 ```
@@ -314,9 +320,9 @@ Clusters can read, created and deleted
   "value":{
     "id": "cluster",
     "vehicles":[
-      { "id": 1, "latitude":19, "longitude":77, "metadata":{"capacity":3}, "status":"Offline" },
-      { "id": 2, "latitude":10, "longitude":22, "metadata":{"capacity":4}, "status":"Offline" },
-      { "id": 3, "latitude":21, "longitude":31, "metadata":{"capacity":2}, "status":"Offline" }
+      { "id": 1, "latitude":19, "longitude":77, "metadata":{"capacity":3}, "status":"Offline", "commodities":[] },
+      { "id": 2, "latitude":10, "longitude":22, "metadata":{"capacity":4}, "status":"Offline", "commodities":[] },
+      { "id": 3, "latitude":21, "longitude":31, "metadata":{"capacity":2}, "status":"Offline", "commodities":[] }
     ],
     "commodities":[
       { "id":6,                "metadata":{"param":4},
@@ -392,9 +398,9 @@ Deleting a cluster is similar to deleting a commodity or a vehicle
     "id": "cluster",
     "parent":8,
     "vehicles":[
-      { "id": 1, "latitude":19, "longitude":77, "metadata":{"capacity":3}, "status":"Offline" },
-      { "id": 2, "latitude":10, "longitude":22, "metadata":{"capacity":4}, "status":"Online" },
-      { "id": 3, "latitude":21, "longitude":31, "metadata":{"capacity":2}, "status":"Offline" }
+      { "id": 1, "latitude":19, "longitude":77, "metadata":{"capacity":3}, "status":"Offline", "commodities":[] },
+      { "id": 2, "latitude":10, "longitude":22, "metadata":{"capacity":4}, "status":"Online", "commodities":[] },
+      { "id": 3, "latitude":21, "longitude":31, "metadata":{"capacity":2}, "status":"Offline", "commodities":[] }
     ],
     "commodities":[
       { "id":6,                "metadata":{"param":4},
@@ -434,16 +440,16 @@ The route contains an array of actions which each have a position and a commodit
 {
   "message":"Routed",
   "model":"Vehicle"
-  "value":{"id":78, "latitude":100, "longitude":-150, "metadata":{capacity":3}, "status":"Online"},
+  "value":{"id":78, "latitude":100, "longitude":-150, "metadata":{capacity":3}, "status":"Online", "commodities":[]},
   "route":{
     "Vehicle":{"id":78, "latitude":100, "longitude":-150, "metadata":{"capacity":3}, "status":"Online"},
     "actions":[
-      { "action":"start","latitude":100,"longitude":-150 },
-      { "action":"pickup","latitude":20,"longitude":5,
+      { "action":"Start","latitude":100,"longitude":-150 },
+      { "action":"PickUp","latitude":20,"longitude":5,
         "commodity":{ "id":20, "startLatitude":20, "startLongitude":5, "endLatitude":5, "endLongitude":12, "metadata":{"param":3}, "status":"Waiting" },
-      { "action":"pickup","latitude":12,"longitude":20,"commodity":{ "id":21, \\ other commodity fields } },
-      { "action":"dropoff","latitude":2,"longitude":30,"commodity":{ "id":21, \\ other commodity fields }  },
-      { "action":"dropoff","latitude":5,"longitude":12,"commodity":{ "id":20, \\ other commodity fields } }
+      { "action":"PickUp","latitude":12,"longitude":20,"commodity":{ "id":21, \\ other commodity fields } },
+      { "action":"DropOff","latitude":2,"longitude":30,"commodity":{ "id":21, \\ other commodity fields }  },
+      { "action":"DropOff","latitude":5,"longitude":12,"commodity":{ "id":20, \\ other commodity fields } }
     ]
   }
 }
@@ -457,8 +463,8 @@ The route contains an array of actions which each have a position and a commodit
   "value":{
     "id":"ClusterPath",
     "vehicles":[
-      {"id":78,"latitude":100, "longitude":-150, "metadata":{"capacity":3}, "status":"Online"},
-      {"id":10,"latitude":90, "longitude":-160, "metadata":{"capacity":2}, "status":"Online"}
+      {"id":78,"latitude":100, "longitude":-150, "metadata":{"capacity":3}, "status":"Online", "commodities":[] },
+      {"id":10,"latitude":90, "longitude":-160, "metadata":{"capacity":2}, "status":"Online", "commodities":[] }
     ],
     "commodities":[
       { "id":20, "startLatitude":20, "startLongitude":5, "endLatitude":5, "endLongitude":12, "metadata":{"param":3}, "status":"Waiting" },
@@ -471,20 +477,20 @@ The route contains an array of actions which each have a position and a commodit
   },  
   "route":[
     {
-      "Vehicle":{"id":78, "latitude":100, "longitude":-150, "metadata":{"capacity":3}, "status":"Online"},
+      "Vehicle":{"id":78, "latitude":100, "longitude":-150, "metadata":{"capacity":3}, "status":"Online", "commodities":[] },
       "actions":[
-        { "action":"start","latitude":100,"longitude":-150 },
-        { "action":"pickup","latitude":20,"longitude":5,
+        { "action":"Start","latitude":100,"longitude":-150 },
+        { "action":"PickUp","latitude":20,"longitude":5,
           "commodity":{ "id":20, "startLatitude":20, "startLongitude":5, "endLatitude":5, "endLongitude":12, "metadata":{"param":3}, "status":"Waiting" },
-        { "action":"pickup","latitude":12,"longitude":20,"commodity":{ "id":21, /* other commodity fields */} },
-        { "action":"dropoff","latitude":2,"longitude":30,"commodity":{ "id":21, /* other commodity fields */} },
-        { "action":"dropoff","latitude":5,"longitude":12,"commodity":{ "id":20, /* other commodity fields */} }
+        { "action":"PickUp","latitude":12,"longitude":20,"commodity":{ "id":21, /* other commodity fields */} },
+        { "action":"DropOff","latitude":2,"longitude":30,"commodity":{ "id":21, /* other commodity fields */} },
+        { "action":"DropOff","latitude":5,"longitude":12,"commodity":{ "id":20, /* other commodity fields */} }
       ]
     },{
       "vehicle":{"id":10,"latitude":90, "longitude":-160, "metadata":{"capacity":2}, "status":"Online"},
       "actions":[
-        { "action":"start", "latitude":90, "longitude":-160, "commodity":{ "id":30, ... }},
-        { "action":"pickup", "latitude":89, "longitude":-150, "commodity":{ "id":12, ... }}
+        { "action":"Start", "latitude":90, "longitude":-160, "commodity":{ "id":30, ... }},
+        { "action":"PickUp", "latitude":89, "longitude":-150, "commodity":{ "id":12, ... }}
       ]
     }
   ]
