@@ -1,8 +1,8 @@
 For now this is just a scratchpad of Adam's thoughts.
 
 ### Examples of objective functions I want to implement
-* [ ] Minimize total vehicle distance
-* [ ] Minimize total vehicle time
+* [x] Minimize total vehicle distance
+* [x] Minimize total vehicle time
 * [ ] Minimize max vehicle distance
 * [ ] Minimize max vehicle time
 
