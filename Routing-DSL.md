@@ -1,5 +1,11 @@
 For now this is just a scratchpad of Adam's thoughts.
 
+### Examples of objective functions I want to implement
+* [ ] Minimize total vehicle distance
+* [ ] Minimize total vehicle time
+* [ ] Minimize max vehicle distance
+* [ ] Minimize max vehicle time
+
 ```
 x[k1,k2,i] = vehicle i has a route segment from k1 to k2
 y[k1,k2,i] = vehicle i has a chain of route segments from k1 to k2
