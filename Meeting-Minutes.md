@@ -4,6 +4,19 @@ Minutes are not kept for daily stand-ups. They are only kept for significant tea
 
 Minutes were not taken for the first few meetings of the year. The first meeting with recorded minutes was on September 13.
 
+# January 26 - Prof Meeting, 12:40 pm
+* The pathfinder website
+  * Cluster map view
+  * New cluster
+  * New DSL - YAMLish
+* Android
+  * Doesn't break if id's are the same for different models
+  * Customer view/Employee view
+  * Gets chimneys
+* Server
+  * App id in header not in the model request
+  * Switched to root cluster
+
 # January 12 - Prof Meeting, 12:40 pm
 * Website updated
   * dashboard
