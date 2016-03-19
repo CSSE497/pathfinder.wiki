@@ -1,6 +1,6 @@
 First, you can open the socket connection
 ```
-wss://api.thepathfinder.xyz?
+wss://api.thepathfinder.xyz
 ```
 The server then sends a connection id message
 ```
