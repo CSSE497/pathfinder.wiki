@@ -2,9 +2,12 @@
 
 You pass a jwt signed by your pathfinder secret as a query parameter to the websocket request
 header:
-``` { "alg":"HS256", "typ":"JWT" } ```
+``` 
+{ "alg":"HS256", "typ":"JWT" } 
+```
 body:
-```{ "application_id":"my app id",
+```
+{ "application_id":"my app id",
  "id_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.Rq8IxqeX7eA6GgYxlcHdPFVRNFFZc5rEI3MQTZZbK3I",
   "expires":12345678
   "permissions":["cluster1", "cluster2", "cluster3"]
