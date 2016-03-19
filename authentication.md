@@ -1,9 +1,4 @@
-# Using a JWT
-
-You pass a jwt signed by your pathfinder secret as a query parameter to the websocket request
-header:
-```
-you can open the socket connection
+First, you can open the socket connection
 ```
 wss://api.thepathfinder.xyz?
 ```
