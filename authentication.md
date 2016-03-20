@@ -30,11 +30,12 @@ It should be signed using your application secret given to you when you create t
 
 ## Using a Google openid connect id token
 Make the request to connection with the following query parameters:
+```
 application_id: your pathfinder app id
 email: user's email
 id_token: user's id_token
 connection_id: the connection id from the websocket
-
+```
 # Step 3: Send Authenticate Message
 ```
 {"message":"Authenticate","value":"email@email.com"}
