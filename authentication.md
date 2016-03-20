@@ -10,6 +10,10 @@ The server then sends a connection id message
 After receiving this message, a post request with the following jwt should be made to authentication-server/connection
 ```
 {
+   "alg":"RS256",
+   "typ":"JWT"
+}
+{
    "iss":"my_app_id",
    "sub":"connection id",
    "aud":"https://auth.thepathfinder.xyz",
