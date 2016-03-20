@@ -7,6 +7,22 @@ The server then sends a connection id message
 { "message":"ConnectionId",
   "id":"this is a unique identifier"}
 ```
-After receiving this message, the connection id should be sent to the auth server in a message along with an openid-connect id token that identifies the user by making a get request to auth-server/auth with connection_id and id_token as arguments.
-
-if you get an ok response then the websocket is ready to use
+After receiving this message, a post request with the following jwt should be made to authentication-server/connection
+```
+{
+   "iss":"my_app_id",
+   "sub":"connection id",
+   "aud":"https://auth.thepathfinder.xyz",
+   "exp":12345678,
+   "email":"userEmail@email.com"
+}
+```
+It should be signed using your application secret given to you when you create the app. Upon receiving an OK response, send the authenticate message through the web socket:
+```
+{"message":"Authenticate"}
+```
+Wait for the Authenticated message:
+```
+{"message":"Authenticated"}
+```
+now you are ready to go
